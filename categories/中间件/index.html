@@ -1993,7 +1993,7 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
     root: '/',
     debug: "env",
     default: {"avatar":"https://unpkg.com/volantis-static@0.0.1660614606622/media/placeholder/avatar/round/3442075.svg","link":"https://unpkg.com/volantis-static@0.0.1660614606622/media/placeholder/link/8f277b4ee0ecd.svg","cover":"https://unpkg.com/volantis-static@0.0.1660614606622/media/placeholder/cover/76b86c0226ffd.svg","image":"https://unpkg.com/volantis-static@0.0.1660614606622/media/placeholder/image/2659360.svg"},
-    lastupdate: new Date(1797061433855),
+    lastupdate: new Date(1797061885155),
     cdn: {
       izitoast_css: 'https://cdn.bootcdn.net/ajax/libs/izitoast/1.4.0/css/iziToast.min.css',
       izitoast_js: 'https://cdn.bootcdn.net/ajax/libs/izitoast/1.4.0/js/iziToast.min.js',
@@ -2313,9 +2313,220 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
         
           
         
+          
+        
+          
+        
       
     
     
+      
+        
+          <div class='post-wrapper'>
+            <div class="post post-v3 white-box reveal shadow floatable blur"  itemscope itemtype="http://schema.org/Article" >
+  <link itemprop="mainEntityOfPage" href="https://chenrong-hn.github.io/2026/09/11/Redis分布式缓存/">
+  <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+    <meta itemprop="name" content="myblog">
+  </span>
+  <span hidden itemprop="post" itemscope itemtype="http://schema.org/Post">
+    <meta itemprop="name" content="myblog">
+    <meta itemprop="description" content="test description">
+  </span>
+  
+  
+  
+    <span hidden>
+      <meta itemprop="image" content="https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png">
+    </span>
+  
+  
+    
+    <h2 class="article-title"  itemprop="name headline">
+      <a href="/2026/09/11/Redis%E5%88%86%E5%B8%83%E5%BC%8F%E7%BC%93%E5%AD%98/"  itemprop="url">
+        Redis分布式缓存
+      </a>
+    </h2>
+  
+  <div class='md article-desc' itemprop="articleBody">
+    
+      
+        一、Redis基础认知1. 是什么&amp;核心价值大白话：开源的内存型键值数据库，数据全部存在内存里，读写速度极快（每秒几万到几十万次操作），一般用来做分布式缓存、分布式锁、计数器、排行榜等。
+
+核心快的原因：纯内存操作 + 单线程模型（避免线程切换开销） + IO多路复用
+缓存的作用：把高频查询的数据放Redis里，请求先查缓存，查到直接返回，不用打数据库，既提速又保护数据库。
+
+2. ...
+      
+    
+  </div>
+  
+    <div class='meta-v3' line_style='solid'>
+      <div>
+        
+        <time itemprop="dateCreated datePublished" datetime="2026-09-11T17:18:43+08:00">2026-09-11</time>
+        
+          <span class="dot"></span>
+          <a class="category-link" href="/categories/%E4%B8%AD%E9%97%B4%E4%BB%B6/">中间件</a>
+          
+            <span hidden itemprop="about" itemscope itemtype="http://schema.org/Thing">
+              <a href="/categories/%E4%B8%AD%E9%97%B4%E4%BB%B6/" itemprop="url"><span itemprop="name">中间件</span></a>
+            </span>
+          
+        
+      </div>
+      
+        <div>
+          <a class='readmore' href='/2026/09/11/Redis%E5%88%86%E5%B8%83%E5%BC%8F%E7%BC%93%E5%AD%98/' itemprop="url">
+            阅读全文
+          </a>
+        </div>
+      
+    </div>
+  
+
+</div>
+
+          </div>
+        
+      
+        
+          <div class='post-wrapper'>
+            <div class="post post-v3 white-box reveal shadow floatable blur"  itemscope itemtype="http://schema.org/Article" >
+  <link itemprop="mainEntityOfPage" href="https://chenrong-hn.github.io/2026/09/09/RocketMQ入门/">
+  <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+    <meta itemprop="name" content="myblog">
+  </span>
+  <span hidden itemprop="post" itemscope itemtype="http://schema.org/Post">
+    <meta itemprop="name" content="myblog">
+    <meta itemprop="description" content="test description">
+  </span>
+  
+  
+  
+    <span hidden>
+      <meta itemprop="image" content="https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png">
+    </span>
+  
+  
+    
+    <h2 class="article-title"  itemprop="name headline">
+      <a href="/2026/09/09/RocketMQ%E5%85%A5%E9%97%A8/"  itemprop="url">
+        RocketMQ入门
+      </a>
+    </h2>
+  
+  <div class='md article-desc' itemprop="articleBody">
+    
+      
+        一、基础概念与核心价值1. 什么是RocketMQ大白话：阿里开源的分布式消息队列中间件，本质是一个「消息中转站」——服务A把消息放进队列，服务B从队列里拿消息，不用直接互相调用。
+
+定位：微服务架构的核心组件，用来解决服务间通信、解耦、流量控制问题
+特点：高吞吐、高可用、支持海量消息、支持多种消息类型
+
+2. 三大核心作用 🎯面试高频① 系统解耦原来订单服务直接调用库存、优惠券、物流服务...
+      
+    
+  </div>
+  
+    <div class='meta-v3' line_style='solid'>
+      <div>
+        
+        <time itemprop="dateCreated datePublished" datetime="2026-09-09T10:05:00+08:00">2026-09-09</time>
+        
+          <span class="dot"></span>
+          <a class="category-link" href="/categories/%E4%B8%AD%E9%97%B4%E4%BB%B6/">中间件</a>
+          
+            <span hidden itemprop="about" itemscope itemtype="http://schema.org/Thing">
+              <a href="/categories/%E4%B8%AD%E9%97%B4%E4%BB%B6/" itemprop="url"><span itemprop="name">中间件</span></a>
+            </span>
+          
+        
+      </div>
+      
+        <div>
+          <a class='readmore' href='/2026/09/09/RocketMQ%E5%85%A5%E9%97%A8/' itemprop="url">
+            阅读全文
+          </a>
+        </div>
+      
+    </div>
+  
+
+</div>
+
+          </div>
+        
+      
+        
+          <div class='post-wrapper'>
+            <div class="post post-v3 white-box reveal shadow floatable blur"  itemscope itemtype="http://schema.org/Article" >
+  <link itemprop="mainEntityOfPage" href="https://chenrong-hn.github.io/2026/08/27/SpringBoot整合redis/">
+  <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+    <meta itemprop="name" content="myblog">
+  </span>
+  <span hidden itemprop="post" itemscope itemtype="http://schema.org/Post">
+    <meta itemprop="name" content="myblog">
+    <meta itemprop="description" content="test description">
+  </span>
+  
+  
+  
+    <span hidden>
+      <meta itemprop="image" content="https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png">
+    </span>
+  
+  
+    
+    <h2 class="article-title"  itemprop="name headline">
+      <a href="/2026/08/27/SpringBoot%E6%95%B4%E5%90%88redis/"  itemprop="url">
+        SpringBoot整合redis
+      </a>
+    </h2>
+  
+  <div class='md article-desc' itemprop="articleBody">
+    
+      
+        一、Redis 基础入门1.1 什么是 Redis大白话：Redis 是一个基于内存的键值对（key-value）数据库，读写速度特别快，一般用来做缓存、计数器、分布式锁等。
+和 MySQL 的区别：
+
+MySQL 存在磁盘上，慢，存大量数据
+Redis 存在内存里，极快，存热点数据
+
+1.2 为什么要用 Redis（解决的问题）⭐ 工作最核心用途
+
+减轻数据库压力：把经常查的数据放 Red...
+      
+    
+  </div>
+  
+    <div class='meta-v3' line_style='solid'>
+      <div>
+        
+        <time itemprop="dateCreated datePublished" datetime="2026-08-27T21:19:49+08:00">2026-08-27</time>
+        
+          <span class="dot"></span>
+          <a class="category-link" href="/categories/%E4%B8%AD%E9%97%B4%E4%BB%B6/">中间件</a>
+          
+            <span hidden itemprop="about" itemscope itemtype="http://schema.org/Thing">
+              <a href="/categories/%E4%B8%AD%E9%97%B4%E4%BB%B6/" itemprop="url"><span itemprop="name">中间件</span></a>
+            </span>
+          
+        
+      </div>
+      
+        <div>
+          <a class='readmore' href='/2026/08/27/SpringBoot%E6%95%B4%E5%90%88redis/' itemprop="url">
+            阅读全文
+          </a>
+        </div>
+      
+    </div>
+  
+
+</div>
+
+          </div>
+        
       
         
           <div class='post-wrapper'>
@@ -2457,6 +2668,72 @@ SETNX是SET IF NOT EXISTS的简写。日常命令格式是SETNX key value，如�
         
           <div class='post-wrapper'>
             <div class="post post-v3 white-box reveal shadow floatable blur"  itemscope itemtype="http://schema.org/Article" >
+  <link itemprop="mainEntityOfPage" href="https://chenrong-hn.github.io/2024/11/18/消息队列/">
+  <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+    <meta itemprop="name" content="myblog">
+  </span>
+  <span hidden itemprop="post" itemscope itemtype="http://schema.org/Post">
+    <meta itemprop="name" content="myblog">
+    <meta itemprop="description" content="test description">
+  </span>
+  
+  
+  
+    <span hidden>
+      <meta itemprop="image" content="https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png">
+    </span>
+  
+  
+    
+    <h2 class="article-title"  itemprop="name headline">
+      <a href="/2024/11/18/%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97/"  itemprop="url">
+        消息队列
+      </a>
+    </h2>
+  
+  <div class='md article-desc' itemprop="articleBody">
+    
+      
+        消息队列定义消息是指两个应用之间传递的数据。数据的类型有很多种形式，可能只包含文本字符串，也可能包含嵌入对象。
+“消息队列”是在消息传输过程中保存消息的容器。在消息队列中，通常有生产者和消费者两个角色。生产者只负责发送数据到消息队列，谁从消息队列中取出数据处理，他不管。消费者只负责从消息队列中取出数据处理，他不管这是谁发送的数据
+
+作用解耦。如图所示假设有系统B、C、D都需要系统A的数据，于...
+      
+    
+  </div>
+  
+    <div class='meta-v3' line_style='solid'>
+      <div>
+        
+        <time itemprop="dateCreated datePublished" datetime="2024-11-18T12:00:00+08:00">2024-11-18</time>
+        
+          <span class="dot"></span>
+          <a class="category-link" href="/categories/%E4%B8%AD%E9%97%B4%E4%BB%B6/">中间件</a>
+          
+            <span hidden itemprop="about" itemscope itemtype="http://schema.org/Thing">
+              <a href="/categories/%E4%B8%AD%E9%97%B4%E4%BB%B6/" itemprop="url"><span itemprop="name">中间件</span></a>
+            </span>
+          
+        
+      </div>
+      
+        <div>
+          <a class='readmore' href='/2024/11/18/%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97/' itemprop="url">
+            阅读全文
+          </a>
+        </div>
+      
+    </div>
+  
+
+</div>
+
+          </div>
+        
+      
+        
+          <div class='post-wrapper'>
+            <div class="post post-v3 white-box reveal shadow floatable blur"  itemscope itemtype="http://schema.org/Article" >
   <link itemprop="mainEntityOfPage" href="https://chenrong-hn.github.io/2024/11/18/缓存击穿、穿透、雪崩的原因及其解决方案/">
   <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
     <meta itemprop="name" content="myblog">
@@ -2527,7 +2804,7 @@ SETNX是SET IF NOT EXISTS的简写。日常命令格式是SETNX key value，如�
         
           <div class='post-wrapper'>
             <div class="post post-v3 white-box reveal shadow floatable blur"  itemscope itemtype="http://schema.org/Article" >
-  <link itemprop="mainEntityOfPage" href="https://chenrong-hn.github.io/2024/11/18/消息队列/">
+  <link itemprop="mainEntityOfPage" href="https://chenrong-hn.github.io/2023/11/25/Nacos基于SpringCloud/">
   <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
     <meta itemprop="name" content="myblog">
   </span>
@@ -2545,18 +2822,17 @@ SETNX是SET IF NOT EXISTS的简写。日常命令格式是SETNX key value，如�
   
     
     <h2 class="article-title"  itemprop="name headline">
-      <a href="/2024/11/18/%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97/"  itemprop="url">
-        消息队列
+      <a href="/2023/11/25/Nacos%E5%9F%BA%E4%BA%8ESpringCloud/"  itemprop="url">
+        Nacos基于SpringCloud
       </a>
     </h2>
   
   <div class='md article-desc' itemprop="articleBody">
     
       
-        消息队列定义消息是指两个应用之间传递的数据。数据的类型有很多种形式，可能只包含文本字符串，也可能包含嵌入对象。
-“消息队列”是在消息传输过程中保存消息的容器。在消息队列中，通常有生产者和消费者两个角色。生产者只负责发送数据到消息队列，谁从消息队列中取出数据处理，他不管。消费者只负责从消息队列中取出数据处理，他不管这是谁发送的数据
-
-作用解耦。如图所示假设有系统B、C、D都需要系统A的数据，于...
+        Nacos基于Spring Cloud准备工作：
+依赖：
+12345678910111213141516171819&lt;!-- 父项目 --&gt;&lt;dependencyManagement&gt;&lt;dependency&gt;    &lt;groupId&gt;com.alibaba.cloud&lt;/groupId&gt;    &lt;artifactId&gt;s...
       
     
   </div>
@@ -2564,7 +2840,7 @@ SETNX是SET IF NOT EXISTS的简写。日常命令格式是SETNX key value，如�
     <div class='meta-v3' line_style='solid'>
       <div>
         
-        <time itemprop="dateCreated datePublished" datetime="2024-11-18T12:00:00+08:00">2024-11-18</time>
+        <time itemprop="dateCreated datePublished" datetime="2023-11-25T12:00:00+08:00">2023-11-25</time>
         
           <span class="dot"></span>
           <a class="category-link" href="/categories/%E4%B8%AD%E9%97%B4%E4%BB%B6/">中间件</a>
@@ -2577,7 +2853,7 @@ SETNX是SET IF NOT EXISTS的简写。日常命令格式是SETNX key value，如�
       </div>
       
         <div>
-          <a class='readmore' href='/2024/11/18/%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97/' itemprop="url">
+          <a class='readmore' href='/2023/11/25/Nacos%E5%9F%BA%E4%BA%8ESpringCloud/' itemprop="url">
             阅读全文
           </a>
         </div>
@@ -2662,71 +2938,6 @@ CAP理论：一个分布式系统最多只能同时满足一致性（Consistency
         
           <div class='post-wrapper'>
             <div class="post post-v3 white-box reveal shadow floatable blur"  itemscope itemtype="http://schema.org/Article" >
-  <link itemprop="mainEntityOfPage" href="https://chenrong-hn.github.io/2023/11/25/Nacos基于SpringCloud/">
-  <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-    <meta itemprop="name" content="myblog">
-  </span>
-  <span hidden itemprop="post" itemscope itemtype="http://schema.org/Post">
-    <meta itemprop="name" content="myblog">
-    <meta itemprop="description" content="test description">
-  </span>
-  
-  
-  
-    <span hidden>
-      <meta itemprop="image" content="https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png">
-    </span>
-  
-  
-    
-    <h2 class="article-title"  itemprop="name headline">
-      <a href="/2023/11/25/Nacos%E5%9F%BA%E4%BA%8ESpringCloud/"  itemprop="url">
-        Nacos基于SpringCloud
-      </a>
-    </h2>
-  
-  <div class='md article-desc' itemprop="articleBody">
-    
-      
-        Nacos基于Spring Cloud准备工作：
-依赖：
-12345678910111213141516171819&lt;!-- 父项目 --&gt;&lt;dependencyManagement&gt;&lt;dependency&gt;    &lt;groupId&gt;com.alibaba.cloud&lt;/groupId&gt;    &lt;artifactId&gt;s...
-      
-    
-  </div>
-  
-    <div class='meta-v3' line_style='solid'>
-      <div>
-        
-        <time itemprop="dateCreated datePublished" datetime="2023-11-25T12:00:00+08:00">2023-11-25</time>
-        
-          <span class="dot"></span>
-          <a class="category-link" href="/categories/%E4%B8%AD%E9%97%B4%E4%BB%B6/">中间件</a>
-          
-            <span hidden itemprop="about" itemscope itemtype="http://schema.org/Thing">
-              <a href="/categories/%E4%B8%AD%E9%97%B4%E4%BB%B6/" itemprop="url"><span itemprop="name">中间件</span></a>
-            </span>
-          
-        
-      </div>
-      
-        <div>
-          <a class='readmore' href='/2023/11/25/Nacos%E5%9F%BA%E4%BA%8ESpringCloud/' itemprop="url">
-            阅读全文
-          </a>
-        </div>
-      
-    </div>
-  
-
-</div>
-
-          </div>
-        
-      
-        
-          <div class='post-wrapper'>
-            <div class="post post-v3 white-box reveal shadow floatable blur"  itemscope itemtype="http://schema.org/Article" >
   <link itemprop="mainEntityOfPage" href="https://chenrong-hn.github.io/2023/11/25/负载均衡/">
   <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
     <meta itemprop="name" content="myblog">
@@ -2787,75 +2998,24 @@ CAP理论：一个分布式系统最多只能同时满足一致性（Consistency
           </div>
         
       
-        
-          <div class='post-wrapper'>
-            <div class="post post-v3 white-box reveal shadow floatable blur"  itemscope itemtype="http://schema.org/Article" >
-  <link itemprop="mainEntityOfPage" href="https://chenrong-hn.github.io/2023/11/19/分布式文件服务/">
-  <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-    <meta itemprop="name" content="myblog">
-  </span>
-  <span hidden itemprop="post" itemscope itemtype="http://schema.org/Post">
-    <meta itemprop="name" content="myblog">
-    <meta itemprop="description" content="test description">
-  </span>
-  
-  
-  
-    <span hidden>
-      <meta itemprop="image" content="https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png">
-    </span>
-  
-  
-    
-    <h2 class="article-title"  itemprop="name headline">
-      <a href="/2023/11/19/%E5%88%86%E5%B8%83%E5%BC%8F%E6%96%87%E4%BB%B6%E6%9C%8D%E5%8A%A1/"  itemprop="url">
-        分布式文件服务
-      </a>
-    </h2>
-  
-  <div class='md article-desc' itemprop="articleBody">
-    
-      
-        分布式文件服务
-安装 fastDFS 的docker 容器，在容器测试上传，测试远程访问。
-
-123456789101112131415161718191) tracker 安装        			容器名			加入到ycnetwork 网络 docker run -d --name tracker --network=ycnetwork -v 		将那个本地目录挂载到linux中 				...
-      
-    
-  </div>
-  
-    <div class='meta-v3' line_style='solid'>
-      <div>
-        
-        <time itemprop="dateCreated datePublished" datetime="2023-11-19T12:00:00+08:00">2023-11-19</time>
-        
-          <span class="dot"></span>
-          <a class="category-link" href="/categories/%E4%B8%AD%E9%97%B4%E4%BB%B6/">中间件</a>
-          
-            <span hidden itemprop="about" itemscope itemtype="http://schema.org/Thing">
-              <a href="/categories/%E4%B8%AD%E9%97%B4%E4%BB%B6/" itemprop="url"><span itemprop="name">中间件</span></a>
-            </span>
-          
-        
-      </div>
-      
-        <div>
-          <a class='readmore' href='/2023/11/19/%E5%88%86%E5%B8%83%E5%BC%8F%E6%96%87%E4%BB%B6%E6%9C%8D%E5%8A%A1/' itemprop="url">
-            阅读全文
-          </a>
-        </div>
-      
-    </div>
-  
-
-</div>
-
-          </div>
-        
-      
     
   </section>
   
+    
+      <br>
+      <div class="prev-next">
+        
+        <p class="current">
+          1 / 2
+        </p>
+        
+          <a class="next" rel="next" href="/categories/%E4%B8%AD%E9%97%B4%E4%BB%B6/page/2/">
+            <section class="post next white-box shadow floatable blur">
+              &nbsp;下一页&nbsp;<i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            </section>
+          </a>
+        
+      </div>
     
   
 
@@ -2943,12 +3103,12 @@ CAP理论：一个分布式系统最多只能同时满足一致性（Consistency
           <li><a class="flat-box"
             title="/categories/Spring/" href="/categories/Spring/"
             active-action="action-categoriesSpring"
-            ><div class='name'>Spring</div><div class='badge'>(7)</div></a></li>
+            ><div class='name'>Spring</div><div class='badge'>(13)</div></a></li>
         
           <li><a class="flat-box"
             title="/categories/%E4%B8%AD%E9%97%B4%E4%BB%B6/" href="/categories/%E4%B8%AD%E9%97%B4%E4%BB%B6/"
             active-action="action-categoriesE4B8ADE997B4E4BBB6"
-            ><div class='name'>中间件</div><div class='badge'>(8)</div></a></li>
+            ><div class='name'>中间件</div><div class='badge'>(11)</div></a></li>
         
           <li><a class="flat-box"
             title="/categories/%E5%89%8D%E7%AB%AF/" href="/categories/%E5%89%8D%E7%AB%AF/"
@@ -2961,14 +3121,29 @@ CAP理论：一个分布式系统最多只能同时满足一致性（Consistency
             ><div class='name'>工具</div><div class='badge'>(1)</div></a></li>
         
           <li><a class="flat-box"
+            title="/categories/%E5%BE%AE%E6%9C%8D%E5%8A%A1/" href="/categories/%E5%BE%AE%E6%9C%8D%E5%8A%A1/"
+            active-action="action-categoriesE5BEAEE69C8DE58AA1"
+            ><div class='name'>微服务</div><div class='badge'>(3)</div></a></li>
+        
+          <li><a class="flat-box"
             title="/categories/%E6%95%B0%E6%8D%AE%E5%BA%93/" href="/categories/%E6%95%B0%E6%8D%AE%E5%BA%93/"
             active-action="action-categoriesE695B0E68DAEE5BA93"
-            ><div class='name'>数据库</div><div class='badge'>(1)</div></a></li>
+            ><div class='name'>数据库</div><div class='badge'>(2)</div></a></li>
+        
+          <li><a class="flat-box"
+            title="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/" href="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/"
+            active-action="action-categoriesE8BF90E7BBB4E983A8E7BDB2"
+            ><div class='name'>运维部署</div><div class='badge'>(2)</div></a></li>
         
           <li><a class="flat-box"
             title="/categories/%E9%9D%A2%E8%AF%95/" href="/categories/%E9%9D%A2%E8%AF%95/"
             active-action="action-categoriesE99DA2E8AF95"
             ><div class='name'>面试</div><div class='badge'>(1)</div></a></li>
+        
+          <li><a class="flat-box"
+            title="/categories/%E9%A1%B9%E7%9B%AE%E5%AE%9E%E6%88%98/" href="/categories/%E9%A1%B9%E7%9B%AE%E5%AE%9E%E6%88%98/"
+            active-action="action-categoriesE9A1B9E79BAEE5AE9EE68898"
+            ><div class='name'>项目实战</div><div class='badge'>(1)</div></a></li>
         
       </ul>
     </div>
@@ -2993,7 +3168,7 @@ CAP理论：一个分布式系统最多只能同时满足一致性（Consistency
 
 
     <div class='content'>
-      <a href="/tags/aop/" style="font-size: 14px; color: #999">aop</a> <a href="/tags/cache/" style="font-size: 14px; color: #999">cache</a> <a href="/tags/distributed/" style="font-size: 14px; color: #999">distributed</a> <a href="/tags/distributed-lock/" style="font-size: 14px; color: #999">distributed-lock</a> <a href="/tags/es6/" style="font-size: 14px; color: #999">es6</a> <a href="/tags/filesystem/" style="font-size: 14px; color: #999">filesystem</a> <a href="/tags/git/" style="font-size: 14px; color: #999">git</a> <a href="/tags/hashmap/" style="font-size: 14px; color: #999">hashmap</a> <a href="/tags/interview/" style="font-size: 14px; color: #999">interview</a> <a href="/tags/javascript/" style="font-size: 14px; color: #999">javascript</a> <a href="/tags/jvm/" style="font-size: 14px; color: #999">jvm</a> <a href="/tags/load-balance/" style="font-size: 14px; color: #999">load-balance</a> <a href="/tags/mq/" style="font-size: 14px; color: #999">mq</a> <a href="/tags/mysql/" style="font-size: 14px; color: #999">mysql</a> <a href="/tags/nacos/" style="font-size: 24px; color: #555">nacos</a> <a href="/tags/rate-limit/" style="font-size: 14px; color: #999">rate-limit</a> <a href="/tags/rbac/" style="font-size: 14px; color: #999">rbac</a> <a href="/tags/redis/" style="font-size: 24px; color: #555">redis</a> <a href="/tags/spi/" style="font-size: 14px; color: #999">spi</a> <a href="/tags/spring-boot/" style="font-size: 24px; color: #555">spring-boot</a> <a href="/tags/spring-cloud/" style="font-size: 24px; color: #555">spring-cloud</a> <a href="/tags/spring-security/" style="font-size: 24px; color: #555">spring-security</a> <a href="/tags/thymeleaf/" style="font-size: 14px; color: #999">thymeleaf</a> <a href="/tags/transaction/" style="font-size: 14px; color: #999">transaction</a> <a href="/tags/websocket/" style="font-size: 14px; color: #999">websocket</a>
+      <a href="/tags/aop/" style="font-size: 17.33px; color: #828282">aop</a> <a href="/tags/cache/" style="font-size: 14px; color: #999">cache</a> <a href="/tags/crud/" style="font-size: 14px; color: #999">crud</a> <a href="/tags/distributed/" style="font-size: 14px; color: #999">distributed</a> <a href="/tags/distributed-lock/" style="font-size: 14px; color: #999">distributed-lock</a> <a href="/tags/docker/" style="font-size: 14px; color: #999">docker</a> <a href="/tags/es6/" style="font-size: 14px; color: #999">es6</a> <a href="/tags/filesystem/" style="font-size: 14px; color: #999">filesystem</a> <a href="/tags/gateway/" style="font-size: 14px; color: #999">gateway</a> <a href="/tags/git/" style="font-size: 14px; color: #999">git</a> <a href="/tags/hashmap/" style="font-size: 14px; color: #999">hashmap</a> <a href="/tags/innodb/" style="font-size: 14px; color: #999">innodb</a> <a href="/tags/interview/" style="font-size: 14px; color: #999">interview</a> <a href="/tags/javascript/" style="font-size: 14px; color: #999">javascript</a> <a href="/tags/jvm/" style="font-size: 14px; color: #999">jvm</a> <a href="/tags/jwt/" style="font-size: 14px; color: #999">jwt</a> <a href="/tags/linux/" style="font-size: 14px; color: #999">linux</a> <a href="/tags/load-balance/" style="font-size: 14px; color: #999">load-balance</a> <a href="/tags/maven/" style="font-size: 14px; color: #999">maven</a> <a href="/tags/mq/" style="font-size: 14px; color: #999">mq</a> <a href="/tags/mybatis/" style="font-size: 17.33px; color: #828282">mybatis</a> <a href="/tags/mybatis-plus/" style="font-size: 14px; color: #999">mybatis-plus</a> <a href="/tags/mysql/" style="font-size: 17.33px; color: #828282">mysql</a> <a href="/tags/nacos/" style="font-size: 24px; color: #555">nacos</a> <a href="/tags/openfeign/" style="font-size: 14px; color: #999">openfeign</a> <a href="/tags/orm/" style="font-size: 14px; color: #999">orm</a> <a href="/tags/rate-limit/" style="font-size: 14px; color: #999">rate-limit</a> <a href="/tags/rbac/" style="font-size: 14px; color: #999">rbac</a> <a href="/tags/redis/" style="font-size: 24px; color: #555">redis</a> <a href="/tags/restful/" style="font-size: 14px; color: #999">restful</a> <a href="/tags/rocketmq/" style="font-size: 14px; color: #999">rocketmq</a> <a href="/tags/seata/" style="font-size: 14px; color: #999">seata</a> <a href="/tags/sentinel/" style="font-size: 14px; color: #999">sentinel</a> <a href="/tags/shell/" style="font-size: 14px; color: #999">shell</a> <a href="/tags/spi/" style="font-size: 14px; color: #999">spi</a> <a href="/tags/spring-boot/" style="font-size: 17.33px; color: #828282">spring-boot</a> <a href="/tags/spring-cloud/" style="font-size: 17.33px; color: #828282">spring-cloud</a> <a href="/tags/spring-security/" style="font-size: 17.33px; color: #828282">spring-security</a> <a href="/tags/springboot/" style="font-size: 20.67px; color: #6c6c6c">springboot</a> <a href="/tags/springcloud/" style="font-size: 14px; color: #999">springcloud</a> <a href="/tags/starter/" style="font-size: 14px; color: #999">starter</a> <a href="/tags/threadlocal/" style="font-size: 14px; color: #999">threadlocal</a> <a href="/tags/thymeleaf/" style="font-size: 14px; color: #999">thymeleaf</a> <a href="/tags/transaction/" style="font-size: 14px; color: #999">transaction</a> <a href="/tags/websocket/" style="font-size: 14px; color: #999">websocket</a> <a href="/tags/%E4%BA%8B%E5%8A%A1/" style="font-size: 14px; color: #999">事务</a> <a href="/tags/%E5%85%A8%E5%B1%80%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86/" style="font-size: 14px; color: #999">全局异常处理</a> <a href="/tags/%E5%8A%A8%E6%80%81sql/" style="font-size: 14px; color: #999">动态sql</a> <a href="/tags/%E5%9B%9E%E8%B0%83/" style="font-size: 14px; color: #999">回调</a> <a href="/tags/%E5%A4%9A%E8%A1%A8%E6%9F%A5%E8%AF%A2/" style="font-size: 14px; color: #999">多表查询</a> <a href="/tags/%E5%AE%B9%E5%99%A8/" style="font-size: 14px; color: #999">容器</a> <a href="/tags/%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4/" style="font-size: 14px; color: #999">常用命令</a> <a href="/tags/%E6%8B%A6%E6%88%AA%E5%99%A8/" style="font-size: 14px; color: #999">拦截器</a> <a href="/tags/%E6%8C%81%E4%B9%85%E5%8C%96/" style="font-size: 14px; color: #999">持久化</a> <a href="/tags/%E6%94%AF%E4%BB%98/" style="font-size: 14px; color: #999">支付</a> <a href="/tags/%E6%94%AF%E4%BB%98%E5%AE%9D/" style="font-size: 14px; color: #999">支付宝</a> <a href="/tags/%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97/" style="font-size: 14px; color: #999">消息队列</a> <a href="/tags/%E7%86%94%E6%96%AD%E9%99%8D%E7%BA%A7/" style="font-size: 14px; color: #999">熔断降级</a> <a href="/tags/%E7%B4%A2%E5%BC%95/" style="font-size: 14px; color: #999">索引</a> <a href="/tags/%E7%BC%93%E5%AD%98/" style="font-size: 17.33px; color: #828282">缓存</a> <a href="/tags/%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83/" style="font-size: 14px; color: #999">配置中心</a> <a href="/tags/%E9%95%9C%E5%83%8F/" style="font-size: 14px; color: #999">镜像</a>
     </div>
   </section>
 
