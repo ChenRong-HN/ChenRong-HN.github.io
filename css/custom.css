@@ -1,0 +1,81 @@
+/* ==========================================================================
+   自定义样式：覆盖主题默认值里在本站不合适的地方
+   通过 _config.yml 的 import.head_end 引入（生成到 /css/custom.css）
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. 侧栏博主卡片 · 头像下方的社交图标
+   主题默认：32px 宽、14px 字号、color: var(--color-meta)（浅色模式下 #888）。
+   细线条图标在白底上对比度太低，几乎看不清，这里加深配色、放大字号，
+   并给每个图标加一层浅色圆底，让它看起来像按钮。
+   -------------------------------------------------------------------------- */
+.widget.blogger .content .social-wrapper {
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  margin-bottom: 12px;
+}
+
+.widget.blogger .content .social-wrapper a.social {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 16px;
+  color: #4a5b63;
+  background: rgba(0, 0, 0, 0.045);
+  transition: color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.widget.blogger .content .social-wrapper a.social:hover {
+  color: #ffffff;
+  background: #3dd9b6;
+  transform: translateY(-2px);
+}
+
+/* 暗色模式：图标要比卡片底色亮，但不能纯白刺眼 */
+[color-scheme='dark'] .widget.blogger .content .social-wrapper a.social {
+  color: #d6d6d6;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+[color-scheme='dark'] .widget.blogger .content .social-wrapper a.social:hover {
+  color: #12211d;
+  background: #3dd9b6;
+}
+
+/* 跟随系统暗色、且用户没手动选过主题的情况 */
+@media (prefers-color-scheme: dark) {
+  :root:not([color-scheme]) .widget.blogger .content .social-wrapper a.social {
+    color: #d6d6d6;
+    background: rgba(255, 255, 255, 0.09);
+  }
+
+  :root:not([color-scheme]) .widget.blogger .content .social-wrapper a.social:hover {
+    color: #12211d;
+    background: #3dd9b6;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. 页脚社交图标：与侧栏保持一致的圆底风格
+   -------------------------------------------------------------------------- */
+footer.footer .social-wrapper a.social {
+  color: inherit;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.035);
+  transition: color 0.25s ease, background 0.25s ease;
+}
+
+footer.footer .social-wrapper a.social:hover {
+  color: #ffffff;
+  background: #3dd9b6;
+}
+
+[color-scheme='dark'] footer.footer .social-wrapper a.social {
+  background: rgba(255, 255, 255, 0.08);
+}
