@@ -32,8 +32,8 @@
   
   <!-- Custom Files headBegin end-->
   <link rel="preload" href="/css/style.css" as="style">
-  <link rel="preload" href="/assets/volantis-static/media/fonts/VarelaRound/VarelaRound-Regular.ttf" as="font" type="font/ttf" crossorigin="anonymous">
-<link rel="preload" href="/assets/volantis-static/media/fonts/UbuntuMono/UbuntuMono-Regular.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+  <link rel="preload" href="/assets/volantis-static/media/fonts/VarelaRound/VarelaRound-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="/assets/volantis-static/media/fonts/UbuntuMono/UbuntuMono-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
 
   <!-- feed -->
       <link rel="alternate" href="/atom.xml" title="myblog" type="application/atom+xml">
@@ -872,14 +872,14 @@ button {
 }
 @font-face {
   font-family: 'UbuntuMono';
-  src: url("/assets/volantis-static/media/fonts/UbuntuMono/UbuntuMono-Regular.ttf");
+  src: url("/assets/volantis-static/media/fonts/UbuntuMono/UbuntuMono-Regular.woff2");
   font-weight: 'normal';
   font-style: 'normal';
   font-display: swap;
 }
 @font-face {
   font-family: 'Varela Round';
-  src: url("/assets/volantis-static/media/fonts/VarelaRound/VarelaRound-Regular.ttf");
+  src: url("/assets/volantis-static/media/fonts/VarelaRound/VarelaRound-Regular.woff2");
   font-weight: 'normal';
   font-style: 'normal';
   font-display: swap;
@@ -2161,7 +2161,7 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
     root: '/',
     debug: "env",
     default: {"avatar":"/assets/volantis-static/media/placeholder/avatar/round/3442075.svg","link":"/assets/volantis-static/media/placeholder/link/8f277b4ee0ecd.svg","cover":"/assets/volantis-static/media/placeholder/cover/76b86c0226ffd.svg","image":"/assets/volantis-static/media/placeholder/image/2659360.svg"},
-    lastupdate: new Date(1797161913686),
+    lastupdate: new Date(1797167480647),
     cdn: {
       izitoast_css: '/assets/cdnjs/izitoast/1.4.0/css/iziToast.min.css',
       izitoast_js: '/assets/cdnjs/izitoast/1.4.0/js/iziToast.min.js',
@@ -2212,12 +2212,1037 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
   }
 </script>
   <!-- import head_end begin -->
-      <link rel="stylesheet" href="/css/custom.css">
+      <style data-inline="custom.css">
+/* ==========================================================================
+   自定义样式：覆盖主题默认值里在本站不合适的地方
+   通过 _config.yml 的 import.head_end 引入（生成到 /css/custom.css）
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. 侧栏博主卡片 · 头像下方的社交图标
+   主题默认：32px 宽、14px 字号、color: var(--color-meta)（浅色模式下 #888）。
+   细线条图标在白底上对比度太低，几乎看不清，这里加深配色、放大字号，
+   并给每个图标加一层浅色圆底，让它看起来像按钮。
+   -------------------------------------------------------------------------- */
+.widget.blogger .content .social-wrapper {
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  margin-bottom: 12px;
+}
+
+.widget.blogger .content .social-wrapper a.social {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 16px;
+  color: #4a5b63;
+  background: rgba(0, 0, 0, 0.045);
+  transition: color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.widget.blogger .content .social-wrapper a.social:hover {
+  color: #ffffff;
+  background: #3dd9b6;
+  transform: translateY(-2px);
+}
+
+/* 暗色模式：图标要比卡片底色亮，但不能纯白刺眼 */
+[color-scheme='dark'] .widget.blogger .content .social-wrapper a.social {
+  color: #d6d6d6;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+[color-scheme='dark'] .widget.blogger .content .social-wrapper a.social:hover {
+  color: #12211d;
+  background: #3dd9b6;
+}
+
+/* 跟随系统暗色、且用户没手动选过主题的情况 */
+@media (prefers-color-scheme: dark) {
+  :root:not([color-scheme]) .widget.blogger .content .social-wrapper a.social {
+    color: #d6d6d6;
+    background: rgba(255, 255, 255, 0.09);
+  }
+
+  :root:not([color-scheme]) .widget.blogger .content .social-wrapper a.social:hover {
+    color: #12211d;
+    background: #3dd9b6;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. 页脚社交图标：与侧栏保持一致的圆底风格
+   -------------------------------------------------------------------------- */
+footer.footer .social-wrapper a.social {
+  color: inherit;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.035);
+  transition: color 0.25s ease, background 0.25s ease;
+}
+
+footer.footer .social-wrapper a.social:hover {
+  color: #ffffff;
+  background: #3dd9b6;
+}
+
+[color-scheme='dark'] footer.footer .social-wrapper a.social {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* --------------------------------------------------------------------------
+   3. 代码块工具栏（语言角标 + 复制按钮）
+   结构：<figure class="highlight lang"><div class="code-toolbar">…</div>…</figure>
+   -------------------------------------------------------------------------- */
+figure.highlight {
+  position: relative;
+}
+
+figure.highlight .code-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-bottom: 1px solid rgba(127, 127, 127, 0.18);
+  font-size: 12px;
+  line-height: 1.4;
+  user-select: none;
+}
+
+figure.highlight .code-lang {
+  font-family: Consolas, Menlo, Monaco, monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8a949c;
+}
+
+figure.highlight .code-copy-btn {
+  appearance: none;
+  border: 1px solid rgba(127, 127, 127, 0.3);
+  background: transparent;
+  color: #6b7680;
+  font-size: 12px;
+  line-height: 1;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+figure.highlight .code-copy-btn:hover {
+  color: #17a07e;
+  border-color: #3dd9b6;
+  background: rgba(61, 217, 182, 0.1);
+}
+
+figure.highlight .code-copy-btn.is-done {
+  color: #ffffff;
+  border-color: #3dd9b6;
+  background: #3dd9b6;
+}
+
+/* 代码块内的表格顶到边缘，避免工具栏与代码之间出现多余留白 */
+figure.highlight > table {
+  margin: 0;
+}
+
+[color-scheme='dark'] figure.highlight .code-lang {
+  color: #8c98a4;
+}
+
+[color-scheme='dark'] figure.highlight .code-copy-btn {
+  color: #b9c4cc;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+[color-scheme='dark'] figure.highlight .code-copy-btn:hover {
+  color: #3dd9b6;
+  border-color: #3dd9b6;
+  background: rgba(61, 217, 182, 0.12);
+}
+
+[color-scheme='dark'] figure.highlight .code-copy-btn.is-done {
+  color: #12211d;
+  background: #3dd9b6;
+  border-color: #3dd9b6;
+}
+
+/* --------------------------------------------------------------------------
+   4. 阅读进度条
+   -------------------------------------------------------------------------- */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 999;
+  pointer-events: none;
+  background: transparent;
+}
+
+.reading-progress > span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, #3dd9b6, #4fc3f7);
+  box-shadow: 0 0 6px rgba(61, 217, 182, 0.5);
+  transition: transform 0.1s linear;
+}
+
+.reading-progress.is-complete > span {
+  opacity: 0.4;
+}
+
+/* --------------------------------------------------------------------------
+   5. 项目页卡片（配合 {% sites %} 标签）
+   主题把卡片截图裁成固定高度，object-fit: cover 会默认居中裁切，
+   把 GitHub 仓库预览图里的仓库名切掉一半，这里改为左对齐裁切。
+   -------------------------------------------------------------------------- */
+.sites-wrap .group-body .site-card .card-link > img {
+  object-position: left center;
+}
+
+.sites-wrap .group-body .site-card .card-link:hover .info .title {
+  color: #17a07e;
+}
+
+/* --------------------------------------------------------------------------
+   6. 正文图片：圆角 + 点击提示
+   -------------------------------------------------------------------------- */
+#post-body .fancybox {
+  cursor: zoom-in;
+  display: inline-block;
+}
+
+#post-body a.fancybox img {
+  transition: box-shadow 0.25s ease;
+}
+
+#post-body a.fancybox:hover img {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+}
+
+/* 主题的图片说明文字（alt 生成的 figcaption）居中显示 */
+#post-body .image-caption,
+#post-body figcaption {
+  text-align: center;
+  font-size: 0.9em;
+  color: #8a949c;
+}
+
+/* --------------------------------------------------------------------------
+   7. 相关文章：去掉缩略图后补一层卡片样式，避免只剩一行行文字
+   -------------------------------------------------------------------------- */
+.related_posts .body .vlts-rps {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.related_posts .body .vlts-rps .item {
+  flex: 1 1 240px;
+  min-width: 200px;
+  max-width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(127, 127, 127, 0.07);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+/* 只有一篇相关文章时，独占整行更像卡片，不再缩在角落 */
+.related_posts .body .vlts-rps .item:only-child {
+  flex-basis: 100%;
+}
+
+.related_posts .body .vlts-rps .item:hover {
+  background: rgba(61, 217, 182, 0.12);
+  transform: translateY(-2px);
+}
+
+.related_posts .body .vlts-rps .item + .item {
+  margin-left: 0;
+}
+
+.related_posts .body .vlts-rps .item .title {
+  font-weight: 600;
+  -webkit-line-clamp: 2;
+}
+
+@media (max-width: 768px) {
+  .related_posts .body .vlts-rps .item {
+    width: 100%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. 手机端：侧栏部件在窄屏下补齐可读性
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .l_side .widget.text .content,
+  .l_side .widget.category .content {
+    font-size: 14px;
+  }
+
+  .reading-progress {
+    height: 2px;
+  }
+}
+
+/* ==========================================================================
+   第二轮：排版与阅读观感
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   9. 正文排版：行距、段落、标题层级
+   长技术文最容易「一坨字」，这里给标题加结构感、给段落加呼吸感。
+   -------------------------------------------------------------------------- */
+#post-body {
+  line-height: 1.82;
+  letter-spacing: 0.01em;
+}
+
+#post-body p {
+  margin: 1.05em 0;
+}
+
+/* 章节标题：本站文章多用 h3 作章一级（33 篇用 ###，18 篇用 ##），
+   所以 h2 与 h3 统一给「左侧色条 + 渐变底」，h4 用小方块标记。 */
+#post-body h2,
+#post-body h3 {
+  position: relative;
+  padding: 3px 0 3px 14px;
+  line-height: 1.5;
+  border-left: 4px solid #3dd9b6;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(61, 217, 182, 0.1), rgba(61, 217, 182, 0));
+}
+
+#post-body h2 {
+  margin-top: 2.4em;
+  margin-bottom: 0.9em;
+  font-size: 1.4em;
+}
+
+#post-body h3 {
+  margin-top: 2em;
+  margin-bottom: 0.8em;
+  font-size: 1.2em;
+}
+
+#post-body h2::after,
+#post-body h3::after {
+  display: none;
+}
+
+#post-body h4 {
+  margin-top: 1.6em;
+  margin-bottom: 0.6em;
+  font-size: 1.04em;
+}
+
+#post-body h4::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 9px;
+  border-radius: 2px;
+  background: #3dd9b6;
+  transform: translateY(-2px);
+}
+
+/* 列表项之间也留一点空隙 */
+#post-body li + li {
+  margin-top: 0.35em;
+}
+
+/* 行内代码：与正文区分开，但不要像代码块那么重 */
+#post-body :not(pre) > code {
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  background: rgba(127, 127, 127, 0.14);
+  font-size: 0.92em;
+}
+
+/* --------------------------------------------------------------------------
+   10. 表格：横向滚动 + 表头底色 + 斑马纹
+   14 篇文章有表格，原先窄屏必然撑破正文。
+   -------------------------------------------------------------------------- */
+#post-body .table-wrap {
+  margin: 1.4em 0;
+  overflow-x: auto;
+  border: 1px solid rgba(127, 127, 127, 0.22);
+  border-radius: 8px;
+  -webkit-overflow-scrolling: touch;
+}
+
+#post-body .table-wrap::-webkit-scrollbar {
+  height: 6px;
+}
+
+#post-body .table-wrap::-webkit-scrollbar-thumb {
+  background: rgba(61, 217, 182, 0.55);
+  border-radius: 3px;
+}
+
+#post-body .table-wrap table {
+  width: 100%;
+  min-width: 520px;
+  margin: 0;
+  border: 0;
+  border-collapse: collapse;
+  font-size: 0.94em;
+}
+
+#post-body .table-wrap thead th {
+  position: sticky;
+  top: 0;
+  padding: 10px 14px;
+  background: rgba(61, 217, 182, 0.14);
+  font-weight: 600;
+  white-space: nowrap;
+  border-bottom: 1px solid rgba(127, 127, 127, 0.22);
+}
+
+#post-body .table-wrap tbody td {
+  padding: 9px 14px;
+  border-bottom: 1px solid rgba(127, 127, 127, 0.12);
+  vertical-align: top;
+}
+
+#post-body .table-wrap tbody tr:nth-child(even) td {
+  background: rgba(127, 127, 127, 0.045);
+}
+
+#post-body .table-wrap tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+#post-body .table-wrap tbody tr:hover td {
+  background: rgba(61, 217, 182, 0.08);
+}
+
+[color-scheme='dark'] #post-body .table-wrap thead th {
+  background: rgba(61, 217, 182, 0.2);
+}
+
+/* --------------------------------------------------------------------------
+   11. 提示卡：把「注意 / 面试考点 / 提示 / 结论」类引用块变成彩色卡片
+   结构由 scripts/content_enhance.js 生成，配色复用主题 note 组件。
+   -------------------------------------------------------------------------- */
+#post-body .note {
+  margin: 1.3em 0;
+  padding: 14px 16px 14px 44px;
+  border-left-width: 4px;
+  border-left-style: solid;
+  line-height: 1.75;
+  font-size: 0.97em;
+}
+
+#post-body .note > :first-child {
+  margin-top: 0;
+}
+
+#post-body .note > :last-child {
+  margin-bottom: 0;
+}
+
+#post-body .note::before {
+  left: 12px;
+  top: 14px;
+  font-size: 15px;
+  line-height: 1;
+}
+
+/* 未配置 iconfont 时给个兜底的圆点，避免左侧空一块 */
+#post-body .note::after {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 18px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.55;
+}
+
+#post-body .note.red { border-left-color: #e05b5b; }
+#post-body .note.blue { border-left-color: #4a8fe7; }
+#post-body .note.cyan { border-left-color: #2fb8c6; }
+#post-body .note.theme { border-left-color: #3dd9b6; }
+
+#post-body .note li {
+  margin-top: 0.3em;
+}
+
+/* --------------------------------------------------------------------------
+   12. 图片与图注
+   -------------------------------------------------------------------------- */
+#post-body .img-figure {
+  margin: 1.6em 0;
+  text-align: center;
+}
+
+#post-body .img-figure img,
+#post-body > p > img {
+  display: inline-block;
+  max-width: 100%;
+  height: auto;
+  padding: 3px;
+  border-radius: 8px;
+  border: 1px solid rgba(127, 127, 127, 0.22);
+  background: var(--color-card);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+#post-body .img-figure a.fancybox {
+  position: relative;
+}
+
+#post-body .img-figure a.fancybox::after {
+  content: '\f00e';
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 26px;
+  height: 26px;
+  line-height: 26px;
+  border-radius: 50%;
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  font-size: 12px;
+  text-align: center;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.42);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+#post-body .img-figure a.fancybox:hover::after {
+  opacity: 1;
+}
+
+#post-body .img-figure figcaption {
+  margin-top: 8px;
+  font-size: 0.86em;
+  color: #8a949c;
+  line-height: 1.6;
+}
+
+[color-scheme='dark'] #post-body .img-figure img,
+[color-scheme='dark'] #post-body > p > img {
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* --------------------------------------------------------------------------
+   13. 代码块：超长折叠 + 暗色配色提亮
+   -------------------------------------------------------------------------- */
+figure.highlight .code-viewport {
+  position: relative;
+  overflow: hidden;
+}
+
+figure.highlight.is-collapsed .code-viewport {
+  max-height: 420px;
+}
+
+figure.highlight.is-collapsed .code-viewport::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 90px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.96));
+}
+
+[color-scheme='dark'] figure.highlight.is-collapsed .code-viewport::after {
+  background: linear-gradient(180deg, rgba(30, 32, 34, 0), rgba(30, 32, 34, 0.96));
+}
+
+figure.highlight .code-fold-btn {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 8px;
+  border: 0;
+  border-top: 1px solid rgba(127, 127, 127, 0.18);
+  background: transparent;
+  color: #6b7680;
+  font-size: 12px;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+figure.highlight .code-fold-btn:hover {
+  color: #17a07e;
+  background: rgba(61, 217, 182, 0.08);
+}
+
+/* 暗色模式：换成对比度更高的一套 token 配色 */
+[color-scheme='dark'] figure.highlight .comment,
+[color-scheme='dark'] figure.highlight .quote {
+  color: #8b98a5;
+  font-style: italic;
+}
+
+[color-scheme='dark'] figure.highlight .keyword,
+[color-scheme='dark'] figure.highlight .selector-tag,
+[color-scheme='dark'] figure.highlight .doctag {
+  color: #ff8fb3;
+}
+
+[color-scheme='dark'] figure.highlight .string,
+[color-scheme='dark'] figure.highlight .regexp,
+[color-scheme='dark'] figure.highlight .addition {
+  color: #a6e3a1;
+}
+
+[color-scheme='dark'] figure.highlight .number,
+[color-scheme='dark'] figure.highlight .literal,
+[color-scheme='dark'] figure.highlight .symbol {
+  color: #f2b880;
+}
+
+[color-scheme='dark'] figure.highlight .title,
+[color-scheme='dark'] figure.highlight .function,
+[color-scheme='dark'] figure.highlight .section {
+  color: #86c8ff;
+}
+
+[color-scheme='dark'] figure.highlight .type,
+[color-scheme='dark'] figure.highlight .class_,
+[color-scheme='dark'] figure.highlight .built_in {
+  color: #6fe3d4;
+}
+
+[color-scheme='dark'] figure.highlight .attr,
+[color-scheme='dark'] figure.highlight .attribute,
+[color-scheme='dark'] figure.highlight .variable,
+[color-scheme='dark'] figure.highlight .template-variable,
+[color-scheme='dark'] figure.highlight .params {
+  color: #f7d9a0;
+}
+
+[color-scheme='dark'] figure.highlight .meta,
+[color-scheme='dark'] figure.highlight .meta-keyword {
+  color: #c3aee8;
+}
+
+/* --------------------------------------------------------------------------
+   14. 引用本文按钮
+   -------------------------------------------------------------------------- */
+.cite-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 1rem 0 0;
+}
+
+.cite-bar__btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 1px solid rgba(127, 127, 127, 0.3);
+  border-radius: 999px;
+  background: transparent;
+  color: #6b7680;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.cite-bar__btn:hover {
+  color: #17a07e;
+  border-color: #3dd9b6;
+  background: rgba(61, 217, 182, 0.1);
+}
+
+.cite-bar__btn.is-done {
+  color: #ffffff;
+  border-color: #3dd9b6;
+  background: #3dd9b6;
+}
+
+[color-scheme='dark'] .cite-bar__btn {
+  color: #b9c4cc;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+/* --------------------------------------------------------------------------
+   15. 手机端分类快捷条
+   -------------------------------------------------------------------------- */
+.mobile-cat-bar {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobile-cat-bar {
+    display: block;
+    /* 它是 #l_main 的兄弟节点，不锁宽度就会按内容撑到 900+ px，整页可横向滑动 */
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--color-card);
+  }
+
+  .mobile-cat-bar__title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #8a949c;
+    letter-spacing: 0.04em;
+  }
+
+  .mobile-cat-bar__track {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mobile-cat-bar__track::-webkit-scrollbar {
+    height: 0;
+  }
+
+  .mobile-cat-bar__chip {
+    flex: 0 0 auto;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: rgba(127, 127, 127, 0.1);
+    color: var(--color-text);
+    font-size: 13px;
+    white-space: nowrap;
+    transition: color 0.2s ease, background 0.2s ease;
+  }
+
+  .mobile-cat-bar__chip:hover,
+  .mobile-cat-bar__chip:active {
+    color: #12211d;
+    background: #3dd9b6;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   16. 404 页
+   -------------------------------------------------------------------------- */
+.page-404 {
+  text-align: center;
+  padding: 24px 0 8px;
+}
+
+.page-404__art {
+  display: block;
+  margin: 0 auto 4px;
+  max-width: 100%;
+  height: auto;
+}
+
+.page-404__title {
+  font-family: 'Varela Round', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 3.4rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  background: linear-gradient(90deg, #3dd9b6, #4fc3f7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.page-404__desc {
+  margin: 12px 0 22px;
+  color: #8a949c;
+  font-size: 0.95rem;
+}
+
+.page-404__search {
+  max-width: 420px;
+  margin: 0 auto 18px;
+}
+
+.page-404__input {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(127, 127, 127, 0.28);
+  background: var(--color-card);
+  color: var(--color-text);
+  font-size: 0.92rem;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.page-404__input:hover {
+  border-color: #3dd9b6;
+  box-shadow: 0 0 0 3px rgba(61, 217, 182, 0.14);
+}
+
+.page-404__hint {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  color: #8a949c;
+}
+
+.page-404__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.page-404__links a {
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(127, 127, 127, 0.1);
+  color: var(--color-text);
+  font-size: 13px;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.page-404__links a:hover {
+  color: #12211d;
+  background: #3dd9b6;
+}
+
+
+
+/* --------------------------------------------------------------------------
+   17. 封面下滑提示
+   -------------------------------------------------------------------------- */
+.cover-scroll-hint {
+  position: relative;
+  display: flex;
+  margin: 22px auto 0;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  font-size: 13px;
+  backdrop-filter: blur(4px);
+  animation: cover-hint-float 2.4s ease-in-out infinite;
+  transition: background 0.2s ease;
+}
+
+.cover-scroll-hint:hover {
+  background: rgba(0, 0, 0, 0.42);
+}
+
+@keyframes cover-hint-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover-scroll-hint { animation: none; }
+}
+
+/* --------------------------------------------------------------------------
+   18. 首页卡片头图：主题默认 280px 太高，压到 170px 让列表更紧凑
+   -------------------------------------------------------------------------- */
+#l_main .headimg-a,
+.post-list .headimg-a {
+  height: 170px;
+}
+
+@media (max-width: 768px) {
+  #l_main .headimg-a,
+  .post-list .headimg-a {
+    height: 140px;
+  }
+}
+
+.post-list .headimg {
+  transform: none;
+  transition: transform 0.5s ease;
+}
+
+.post-list .post:hover .headimg {
+  transform: scale(1.06);
+}
+
+/* 卡片头图裁切时优先保留左侧（分类字标所在位置） */
+.post-list .headimg {
+  object-position: left center;
+}
+
+/* 手机端给底部播放器留出空间，避免遮住最后一段正文 */
+@media (max-width: 768px) {
+  #l_body {
+    padding-bottom: 44px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   19. 站内搜索页 /search/
+   -------------------------------------------------------------------------- */
+.page-search {
+  max-width: 100%;
+  margin: 8px 0 28px;
+  padding: 34px 28px 30px;
+  text-align: center;
+  border-radius: 14px;
+  border: 1px solid var(--block-border-color, rgba(125, 125, 125, .16));
+  background: var(--block-background, rgba(125, 125, 125, .04));
+}
+
+.page-search__icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  font-size: 22px;
+  color: #fff;
+  background: linear-gradient(135deg, #3dd9b6, #3dc7d9);
+  box-shadow: 0 10px 24px -10px rgba(61, 217, 182, .75);
+}
+
+.page-search__tip {
+  margin: 0 0 18px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--text-p2, #7f8c99);
+}
+
+.page-search__form {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.page-search .u-search-input {
+  width: 100%;
+  height: 46px;
+  padding: 0 16px;
+  font-size: 15px;
+  border-radius: 10px;
+  border: 1px solid var(--block-border-color, rgba(125, 125, 125, .22));
+  background: var(--card, #fff);
+  color: var(--text-p1, #333);
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+
+.page-search .u-search-input:focus {
+  outline: none;
+  border-color: #3dd9b6;
+  box-shadow: 0 0 0 3px rgba(61, 217, 182, .16);
+}
+
+.page-search__hot {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
+.page-search__hot-label {
+  font-size: 12px;
+  letter-spacing: .04em;
+  color: var(--text-p3, #a2acb6);
+  margin-right: 2px;
+}
+
+.page-search__chip {
+  display: inline-block;
+  padding: 5px 12px;
+  font-size: 12.5px;
+  border-radius: 999px;
+  color: var(--text-p1, #555);
+  background: rgba(61, 217, 182, .1);
+  border: 1px solid rgba(61, 217, 182, .25);
+  transition: all .22s ease;
+}
+
+.page-search__chip:hover {
+  color: #fff;
+  background: #3dd9b6;
+  border-color: #3dd9b6;
+}
+
+[data-theme="dark"] .page-search {
+  background: rgba(255, 255, 255, .035);
+}
+
+[data-theme="dark"] .page-search .u-search-input {
+  background: rgba(255, 255, 255, .06);
+}
+
+@media (max-width: 768px) {
+  .page-search {
+    padding: 26px 18px 24px;
+    border-radius: 12px;
+  }
+  .page-search__icon {
+    width: 48px;
+    height: 48px;
+    font-size: 19px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   20. 底部固定音乐播放器（aplayer.fixed）会压住页脚社交图标，给页脚让出高度
+   -------------------------------------------------------------------------- */
+footer.footer.clearfix {
+  padding-bottom: 54px;
+}
+
+/* 播放器条本身：让它在浅色页脚上也有一层底，避免文字直接压在图标上 */
+.aplayer.aplayer-fixed {
+  box-shadow: 0 -2px 16px rgba(0, 0, 0, 0.08);
+}
+
+@media (max-width: 768px) {
+  footer.footer.clearfix {
+    padding-bottom: 46px;
+  }
+}
+
+</style>
       <link rel="icon" type="image/svg+xml" href="/images/icon.svg">
       <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
       <link rel="apple-touch-icon" href="/assets/volantis-static/media/org.volantis/blog/favicon/apple-touch-icon.png">
       <link rel="manifest" href="/manifest.json">
       <meta name="theme-color" content="#3dd9b6">
+      <link rel="preload" as="image" href="/images/cover/home.jpg" fetchpriority="high">
   <!-- import head_end end -->
   <!-- Custom Files headEnd begin-->
   
@@ -2279,7 +3304,20 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
             
               <li>
                 <a class="menuitem flat-box faa-parent animated-hover"
-                href="/categories/" title="分类"
+                 title="归档"
+                  
+                  
+                  >
+                  <i class='fa-solid fa-archive fa-fw'></i>归档
+                </a>
+                
+                  <ul class="list-v">
+                    
+                      
+            
+              <li>
+                <a class="menuitem flat-box faa-parent animated-hover"
+                href="/categories/" title="按主题浏览全部文章"
                   
                   
                   
@@ -2291,12 +3329,12 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
               </li>
             
           
-          
-            
+                    
+                      
             
               <li>
                 <a class="menuitem flat-box faa-parent animated-hover"
-                href="/tags/" title="标签"
+                href="/tags/" title="按关键词找文章"
                   
                   
                   
@@ -2308,19 +3346,42 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
               </li>
             
           
-          
-            
+                    
+                      
             
               <li>
                 <a class="menuitem flat-box faa-parent animated-hover"
-                href="/archives/" title="归档"
+                href="/archives/" title="按时间线浏览"
                   
                   
                   
                     active-action="action-archives"
                   >
-                  <i class='fa-solid fa-archive fa-fw'></i>归档
+                  <i class='fa-solid fa-clock fa-fw'></i>归档
                 </a>
+                
+              </li>
+            
+          
+                    
+                      
+            
+              <li>
+                <a class="menuitem flat-box faa-parent animated-hover"
+                href="/search/" title="标题与正文全文检索"
+                  
+                  
+                  
+                    active-action="action-search"
+                  >
+                  <i class='fa-solid fa-magnifying-glass fa-fw'></i>搜索
+                </a>
+                
+              </li>
+            
+          
+                    
+                  </ul>
                 
               </li>
             
@@ -2427,7 +3488,20 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
             
               <li>
                 <a class="menuitem flat-box faa-parent animated-hover"
-                href="/categories/" title="分类"
+                 title="归档"
+                  
+                  
+                  >
+                  <i class='fa-solid fa-archive fa-fw'></i>归档
+                </a>
+                
+                  <ul class="list-v">
+                    
+                      
+            
+              <li>
+                <a class="menuitem flat-box faa-parent animated-hover"
+                href="/categories/" title="按主题浏览全部文章"
                   
                   
                   
@@ -2439,12 +3513,12 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
               </li>
             
           
-            
-              
+                    
+                      
             
               <li>
                 <a class="menuitem flat-box faa-parent animated-hover"
-                href="/tags/" title="标签"
+                href="/tags/" title="按关键词找文章"
                   
                   
                   
@@ -2456,19 +3530,42 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
               </li>
             
           
-            
-              
+                    
+                      
             
               <li>
                 <a class="menuitem flat-box faa-parent animated-hover"
-                href="/archives/" title="归档"
+                href="/archives/" title="按时间线浏览"
                   
                   
                   
                     active-action="action-archives"
                   >
-                  <i class='fa-solid fa-archive fa-fw'></i>归档
+                  <i class='fa-solid fa-clock fa-fw'></i>归档
                 </a>
+                
+              </li>
+            
+          
+                    
+                      
+            
+              <li>
+                <a class="menuitem flat-box faa-parent animated-hover"
+                href="/search/" title="标题与正文全文检索"
+                  
+                  
+                  
+                    active-action="action-search"
+                  >
+                  <i class='fa-solid fa-magnifying-glass fa-fw'></i>搜索
+                </a>
+                
+              </li>
+            
+          
+                    
+                  </ul>
                 
               </li>
             
@@ -2584,9 +3681,11 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
   
   
   
-    <span hidden>
-      <meta itemprop="image" content="/assets/volantis-static/media/org.volantis/blog/favicon/android-chrome-192x192.png">
-    </span>
+    <div class='headimg-div'>
+      <a class='headimg-a' href="/2026/09/09/RocketMQ%E5%85%A5%E9%97%A8/">
+        <img itemprop="image" class='headimg' alt="RocketMQ入门" src='/images/covers/middleware.svg'/>
+      </a>
+    </div>
   
   
     
@@ -3234,20 +4333,6 @@ window.matchMedia('(prefers-color-scheme: light)').addListener(darkModelListener
 
 
 
-
-
-
-  
-
-<script>
-  window.FPConfig = {
-	delay: 0,
-	ignoreKeywords: ["#"],
-	maxRPS: 6,
-	hoverDelay: 0
-  };
-</script>
-<script defer src="/assets/volantis-static/libs/flying-pages/flying-pages.min.js"></script>
 
 
 

@@ -32,8 +32,8 @@
   
   <!-- Custom Files headBegin end-->
   <link rel="preload" href="/css/style.css" as="style">
-  <link rel="preload" href="/assets/volantis-static/media/fonts/VarelaRound/VarelaRound-Regular.ttf" as="font" type="font/ttf" crossorigin="anonymous">
-<link rel="preload" href="/assets/volantis-static/media/fonts/UbuntuMono/UbuntuMono-Regular.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+  <link rel="preload" href="/assets/volantis-static/media/fonts/VarelaRound/VarelaRound-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="/assets/volantis-static/media/fonts/UbuntuMono/UbuntuMono-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
 
   <!-- feed -->
       <link rel="alternate" href="/atom.xml" title="myblog" type="application/atom+xml">
@@ -877,14 +877,14 @@ button {
 }
 @font-face {
   font-family: 'UbuntuMono';
-  src: url("/assets/volantis-static/media/fonts/UbuntuMono/UbuntuMono-Regular.ttf");
+  src: url("/assets/volantis-static/media/fonts/UbuntuMono/UbuntuMono-Regular.woff2");
   font-weight: 'normal';
   font-style: 'normal';
   font-display: swap;
 }
 @font-face {
   font-family: 'Varela Round';
-  src: url("/assets/volantis-static/media/fonts/VarelaRound/VarelaRound-Regular.ttf");
+  src: url("/assets/volantis-static/media/fonts/VarelaRound/VarelaRound-Regular.woff2");
   font-weight: 'normal';
   font-style: 'normal';
   font-display: swap;
@@ -2166,7 +2166,7 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
     root: '/',
     debug: "env",
     default: {"avatar":"/assets/volantis-static/media/placeholder/avatar/round/3442075.svg","link":"/assets/volantis-static/media/placeholder/link/8f277b4ee0ecd.svg","cover":"/assets/volantis-static/media/placeholder/cover/76b86c0226ffd.svg","image":"/assets/volantis-static/media/placeholder/image/2659360.svg"},
-    lastupdate: new Date(1797161913686),
+    lastupdate: new Date(1797167480647),
     cdn: {
       izitoast_css: '/assets/cdnjs/izitoast/1.4.0/css/iziToast.min.css',
       izitoast_js: '/assets/cdnjs/izitoast/1.4.0/js/iziToast.min.js',
@@ -2217,12 +2217,1037 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
   }
 </script>
   <!-- import head_end begin -->
-      <link rel="stylesheet" href="/css/custom.css">
+      <style data-inline="custom.css">
+/* ==========================================================================
+   自定义样式：覆盖主题默认值里在本站不合适的地方
+   通过 _config.yml 的 import.head_end 引入（生成到 /css/custom.css）
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. 侧栏博主卡片 · 头像下方的社交图标
+   主题默认：32px 宽、14px 字号、color: var(--color-meta)（浅色模式下 #888）。
+   细线条图标在白底上对比度太低，几乎看不清，这里加深配色、放大字号，
+   并给每个图标加一层浅色圆底，让它看起来像按钮。
+   -------------------------------------------------------------------------- */
+.widget.blogger .content .social-wrapper {
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  margin-bottom: 12px;
+}
+
+.widget.blogger .content .social-wrapper a.social {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 16px;
+  color: #4a5b63;
+  background: rgba(0, 0, 0, 0.045);
+  transition: color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.widget.blogger .content .social-wrapper a.social:hover {
+  color: #ffffff;
+  background: #3dd9b6;
+  transform: translateY(-2px);
+}
+
+/* 暗色模式：图标要比卡片底色亮，但不能纯白刺眼 */
+[color-scheme='dark'] .widget.blogger .content .social-wrapper a.social {
+  color: #d6d6d6;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+[color-scheme='dark'] .widget.blogger .content .social-wrapper a.social:hover {
+  color: #12211d;
+  background: #3dd9b6;
+}
+
+/* 跟随系统暗色、且用户没手动选过主题的情况 */
+@media (prefers-color-scheme: dark) {
+  :root:not([color-scheme]) .widget.blogger .content .social-wrapper a.social {
+    color: #d6d6d6;
+    background: rgba(255, 255, 255, 0.09);
+  }
+
+  :root:not([color-scheme]) .widget.blogger .content .social-wrapper a.social:hover {
+    color: #12211d;
+    background: #3dd9b6;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. 页脚社交图标：与侧栏保持一致的圆底风格
+   -------------------------------------------------------------------------- */
+footer.footer .social-wrapper a.social {
+  color: inherit;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.035);
+  transition: color 0.25s ease, background 0.25s ease;
+}
+
+footer.footer .social-wrapper a.social:hover {
+  color: #ffffff;
+  background: #3dd9b6;
+}
+
+[color-scheme='dark'] footer.footer .social-wrapper a.social {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* --------------------------------------------------------------------------
+   3. 代码块工具栏（语言角标 + 复制按钮）
+   结构：<figure class="highlight lang"><div class="code-toolbar">…</div>…</figure>
+   -------------------------------------------------------------------------- */
+figure.highlight {
+  position: relative;
+}
+
+figure.highlight .code-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-bottom: 1px solid rgba(127, 127, 127, 0.18);
+  font-size: 12px;
+  line-height: 1.4;
+  user-select: none;
+}
+
+figure.highlight .code-lang {
+  font-family: Consolas, Menlo, Monaco, monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8a949c;
+}
+
+figure.highlight .code-copy-btn {
+  appearance: none;
+  border: 1px solid rgba(127, 127, 127, 0.3);
+  background: transparent;
+  color: #6b7680;
+  font-size: 12px;
+  line-height: 1;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+figure.highlight .code-copy-btn:hover {
+  color: #17a07e;
+  border-color: #3dd9b6;
+  background: rgba(61, 217, 182, 0.1);
+}
+
+figure.highlight .code-copy-btn.is-done {
+  color: #ffffff;
+  border-color: #3dd9b6;
+  background: #3dd9b6;
+}
+
+/* 代码块内的表格顶到边缘，避免工具栏与代码之间出现多余留白 */
+figure.highlight > table {
+  margin: 0;
+}
+
+[color-scheme='dark'] figure.highlight .code-lang {
+  color: #8c98a4;
+}
+
+[color-scheme='dark'] figure.highlight .code-copy-btn {
+  color: #b9c4cc;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+[color-scheme='dark'] figure.highlight .code-copy-btn:hover {
+  color: #3dd9b6;
+  border-color: #3dd9b6;
+  background: rgba(61, 217, 182, 0.12);
+}
+
+[color-scheme='dark'] figure.highlight .code-copy-btn.is-done {
+  color: #12211d;
+  background: #3dd9b6;
+  border-color: #3dd9b6;
+}
+
+/* --------------------------------------------------------------------------
+   4. 阅读进度条
+   -------------------------------------------------------------------------- */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 999;
+  pointer-events: none;
+  background: transparent;
+}
+
+.reading-progress > span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, #3dd9b6, #4fc3f7);
+  box-shadow: 0 0 6px rgba(61, 217, 182, 0.5);
+  transition: transform 0.1s linear;
+}
+
+.reading-progress.is-complete > span {
+  opacity: 0.4;
+}
+
+/* --------------------------------------------------------------------------
+   5. 项目页卡片（配合 {% sites %} 标签）
+   主题把卡片截图裁成固定高度，object-fit: cover 会默认居中裁切，
+   把 GitHub 仓库预览图里的仓库名切掉一半，这里改为左对齐裁切。
+   -------------------------------------------------------------------------- */
+.sites-wrap .group-body .site-card .card-link > img {
+  object-position: left center;
+}
+
+.sites-wrap .group-body .site-card .card-link:hover .info .title {
+  color: #17a07e;
+}
+
+/* --------------------------------------------------------------------------
+   6. 正文图片：圆角 + 点击提示
+   -------------------------------------------------------------------------- */
+#post-body .fancybox {
+  cursor: zoom-in;
+  display: inline-block;
+}
+
+#post-body a.fancybox img {
+  transition: box-shadow 0.25s ease;
+}
+
+#post-body a.fancybox:hover img {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+}
+
+/* 主题的图片说明文字（alt 生成的 figcaption）居中显示 */
+#post-body .image-caption,
+#post-body figcaption {
+  text-align: center;
+  font-size: 0.9em;
+  color: #8a949c;
+}
+
+/* --------------------------------------------------------------------------
+   7. 相关文章：去掉缩略图后补一层卡片样式，避免只剩一行行文字
+   -------------------------------------------------------------------------- */
+.related_posts .body .vlts-rps {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.related_posts .body .vlts-rps .item {
+  flex: 1 1 240px;
+  min-width: 200px;
+  max-width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(127, 127, 127, 0.07);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+/* 只有一篇相关文章时，独占整行更像卡片，不再缩在角落 */
+.related_posts .body .vlts-rps .item:only-child {
+  flex-basis: 100%;
+}
+
+.related_posts .body .vlts-rps .item:hover {
+  background: rgba(61, 217, 182, 0.12);
+  transform: translateY(-2px);
+}
+
+.related_posts .body .vlts-rps .item + .item {
+  margin-left: 0;
+}
+
+.related_posts .body .vlts-rps .item .title {
+  font-weight: 600;
+  -webkit-line-clamp: 2;
+}
+
+@media (max-width: 768px) {
+  .related_posts .body .vlts-rps .item {
+    width: 100%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. 手机端：侧栏部件在窄屏下补齐可读性
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .l_side .widget.text .content,
+  .l_side .widget.category .content {
+    font-size: 14px;
+  }
+
+  .reading-progress {
+    height: 2px;
+  }
+}
+
+/* ==========================================================================
+   第二轮：排版与阅读观感
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   9. 正文排版：行距、段落、标题层级
+   长技术文最容易「一坨字」，这里给标题加结构感、给段落加呼吸感。
+   -------------------------------------------------------------------------- */
+#post-body {
+  line-height: 1.82;
+  letter-spacing: 0.01em;
+}
+
+#post-body p {
+  margin: 1.05em 0;
+}
+
+/* 章节标题：本站文章多用 h3 作章一级（33 篇用 ###，18 篇用 ##），
+   所以 h2 与 h3 统一给「左侧色条 + 渐变底」，h4 用小方块标记。 */
+#post-body h2,
+#post-body h3 {
+  position: relative;
+  padding: 3px 0 3px 14px;
+  line-height: 1.5;
+  border-left: 4px solid #3dd9b6;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(61, 217, 182, 0.1), rgba(61, 217, 182, 0));
+}
+
+#post-body h2 {
+  margin-top: 2.4em;
+  margin-bottom: 0.9em;
+  font-size: 1.4em;
+}
+
+#post-body h3 {
+  margin-top: 2em;
+  margin-bottom: 0.8em;
+  font-size: 1.2em;
+}
+
+#post-body h2::after,
+#post-body h3::after {
+  display: none;
+}
+
+#post-body h4 {
+  margin-top: 1.6em;
+  margin-bottom: 0.6em;
+  font-size: 1.04em;
+}
+
+#post-body h4::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 9px;
+  border-radius: 2px;
+  background: #3dd9b6;
+  transform: translateY(-2px);
+}
+
+/* 列表项之间也留一点空隙 */
+#post-body li + li {
+  margin-top: 0.35em;
+}
+
+/* 行内代码：与正文区分开，但不要像代码块那么重 */
+#post-body :not(pre) > code {
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  background: rgba(127, 127, 127, 0.14);
+  font-size: 0.92em;
+}
+
+/* --------------------------------------------------------------------------
+   10. 表格：横向滚动 + 表头底色 + 斑马纹
+   14 篇文章有表格，原先窄屏必然撑破正文。
+   -------------------------------------------------------------------------- */
+#post-body .table-wrap {
+  margin: 1.4em 0;
+  overflow-x: auto;
+  border: 1px solid rgba(127, 127, 127, 0.22);
+  border-radius: 8px;
+  -webkit-overflow-scrolling: touch;
+}
+
+#post-body .table-wrap::-webkit-scrollbar {
+  height: 6px;
+}
+
+#post-body .table-wrap::-webkit-scrollbar-thumb {
+  background: rgba(61, 217, 182, 0.55);
+  border-radius: 3px;
+}
+
+#post-body .table-wrap table {
+  width: 100%;
+  min-width: 520px;
+  margin: 0;
+  border: 0;
+  border-collapse: collapse;
+  font-size: 0.94em;
+}
+
+#post-body .table-wrap thead th {
+  position: sticky;
+  top: 0;
+  padding: 10px 14px;
+  background: rgba(61, 217, 182, 0.14);
+  font-weight: 600;
+  white-space: nowrap;
+  border-bottom: 1px solid rgba(127, 127, 127, 0.22);
+}
+
+#post-body .table-wrap tbody td {
+  padding: 9px 14px;
+  border-bottom: 1px solid rgba(127, 127, 127, 0.12);
+  vertical-align: top;
+}
+
+#post-body .table-wrap tbody tr:nth-child(even) td {
+  background: rgba(127, 127, 127, 0.045);
+}
+
+#post-body .table-wrap tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+#post-body .table-wrap tbody tr:hover td {
+  background: rgba(61, 217, 182, 0.08);
+}
+
+[color-scheme='dark'] #post-body .table-wrap thead th {
+  background: rgba(61, 217, 182, 0.2);
+}
+
+/* --------------------------------------------------------------------------
+   11. 提示卡：把「注意 / 面试考点 / 提示 / 结论」类引用块变成彩色卡片
+   结构由 scripts/content_enhance.js 生成，配色复用主题 note 组件。
+   -------------------------------------------------------------------------- */
+#post-body .note {
+  margin: 1.3em 0;
+  padding: 14px 16px 14px 44px;
+  border-left-width: 4px;
+  border-left-style: solid;
+  line-height: 1.75;
+  font-size: 0.97em;
+}
+
+#post-body .note > :first-child {
+  margin-top: 0;
+}
+
+#post-body .note > :last-child {
+  margin-bottom: 0;
+}
+
+#post-body .note::before {
+  left: 12px;
+  top: 14px;
+  font-size: 15px;
+  line-height: 1;
+}
+
+/* 未配置 iconfont 时给个兜底的圆点，避免左侧空一块 */
+#post-body .note::after {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 18px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.55;
+}
+
+#post-body .note.red { border-left-color: #e05b5b; }
+#post-body .note.blue { border-left-color: #4a8fe7; }
+#post-body .note.cyan { border-left-color: #2fb8c6; }
+#post-body .note.theme { border-left-color: #3dd9b6; }
+
+#post-body .note li {
+  margin-top: 0.3em;
+}
+
+/* --------------------------------------------------------------------------
+   12. 图片与图注
+   -------------------------------------------------------------------------- */
+#post-body .img-figure {
+  margin: 1.6em 0;
+  text-align: center;
+}
+
+#post-body .img-figure img,
+#post-body > p > img {
+  display: inline-block;
+  max-width: 100%;
+  height: auto;
+  padding: 3px;
+  border-radius: 8px;
+  border: 1px solid rgba(127, 127, 127, 0.22);
+  background: var(--color-card);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+#post-body .img-figure a.fancybox {
+  position: relative;
+}
+
+#post-body .img-figure a.fancybox::after {
+  content: '\f00e';
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 26px;
+  height: 26px;
+  line-height: 26px;
+  border-radius: 50%;
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  font-size: 12px;
+  text-align: center;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.42);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+#post-body .img-figure a.fancybox:hover::after {
+  opacity: 1;
+}
+
+#post-body .img-figure figcaption {
+  margin-top: 8px;
+  font-size: 0.86em;
+  color: #8a949c;
+  line-height: 1.6;
+}
+
+[color-scheme='dark'] #post-body .img-figure img,
+[color-scheme='dark'] #post-body > p > img {
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* --------------------------------------------------------------------------
+   13. 代码块：超长折叠 + 暗色配色提亮
+   -------------------------------------------------------------------------- */
+figure.highlight .code-viewport {
+  position: relative;
+  overflow: hidden;
+}
+
+figure.highlight.is-collapsed .code-viewport {
+  max-height: 420px;
+}
+
+figure.highlight.is-collapsed .code-viewport::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 90px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.96));
+}
+
+[color-scheme='dark'] figure.highlight.is-collapsed .code-viewport::after {
+  background: linear-gradient(180deg, rgba(30, 32, 34, 0), rgba(30, 32, 34, 0.96));
+}
+
+figure.highlight .code-fold-btn {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 8px;
+  border: 0;
+  border-top: 1px solid rgba(127, 127, 127, 0.18);
+  background: transparent;
+  color: #6b7680;
+  font-size: 12px;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+figure.highlight .code-fold-btn:hover {
+  color: #17a07e;
+  background: rgba(61, 217, 182, 0.08);
+}
+
+/* 暗色模式：换成对比度更高的一套 token 配色 */
+[color-scheme='dark'] figure.highlight .comment,
+[color-scheme='dark'] figure.highlight .quote {
+  color: #8b98a5;
+  font-style: italic;
+}
+
+[color-scheme='dark'] figure.highlight .keyword,
+[color-scheme='dark'] figure.highlight .selector-tag,
+[color-scheme='dark'] figure.highlight .doctag {
+  color: #ff8fb3;
+}
+
+[color-scheme='dark'] figure.highlight .string,
+[color-scheme='dark'] figure.highlight .regexp,
+[color-scheme='dark'] figure.highlight .addition {
+  color: #a6e3a1;
+}
+
+[color-scheme='dark'] figure.highlight .number,
+[color-scheme='dark'] figure.highlight .literal,
+[color-scheme='dark'] figure.highlight .symbol {
+  color: #f2b880;
+}
+
+[color-scheme='dark'] figure.highlight .title,
+[color-scheme='dark'] figure.highlight .function,
+[color-scheme='dark'] figure.highlight .section {
+  color: #86c8ff;
+}
+
+[color-scheme='dark'] figure.highlight .type,
+[color-scheme='dark'] figure.highlight .class_,
+[color-scheme='dark'] figure.highlight .built_in {
+  color: #6fe3d4;
+}
+
+[color-scheme='dark'] figure.highlight .attr,
+[color-scheme='dark'] figure.highlight .attribute,
+[color-scheme='dark'] figure.highlight .variable,
+[color-scheme='dark'] figure.highlight .template-variable,
+[color-scheme='dark'] figure.highlight .params {
+  color: #f7d9a0;
+}
+
+[color-scheme='dark'] figure.highlight .meta,
+[color-scheme='dark'] figure.highlight .meta-keyword {
+  color: #c3aee8;
+}
+
+/* --------------------------------------------------------------------------
+   14. 引用本文按钮
+   -------------------------------------------------------------------------- */
+.cite-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 1rem 0 0;
+}
+
+.cite-bar__btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 1px solid rgba(127, 127, 127, 0.3);
+  border-radius: 999px;
+  background: transparent;
+  color: #6b7680;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.cite-bar__btn:hover {
+  color: #17a07e;
+  border-color: #3dd9b6;
+  background: rgba(61, 217, 182, 0.1);
+}
+
+.cite-bar__btn.is-done {
+  color: #ffffff;
+  border-color: #3dd9b6;
+  background: #3dd9b6;
+}
+
+[color-scheme='dark'] .cite-bar__btn {
+  color: #b9c4cc;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+/* --------------------------------------------------------------------------
+   15. 手机端分类快捷条
+   -------------------------------------------------------------------------- */
+.mobile-cat-bar {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobile-cat-bar {
+    display: block;
+    /* 它是 #l_main 的兄弟节点，不锁宽度就会按内容撑到 900+ px，整页可横向滑动 */
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--color-card);
+  }
+
+  .mobile-cat-bar__title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #8a949c;
+    letter-spacing: 0.04em;
+  }
+
+  .mobile-cat-bar__track {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mobile-cat-bar__track::-webkit-scrollbar {
+    height: 0;
+  }
+
+  .mobile-cat-bar__chip {
+    flex: 0 0 auto;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: rgba(127, 127, 127, 0.1);
+    color: var(--color-text);
+    font-size: 13px;
+    white-space: nowrap;
+    transition: color 0.2s ease, background 0.2s ease;
+  }
+
+  .mobile-cat-bar__chip:hover,
+  .mobile-cat-bar__chip:active {
+    color: #12211d;
+    background: #3dd9b6;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   16. 404 页
+   -------------------------------------------------------------------------- */
+.page-404 {
+  text-align: center;
+  padding: 24px 0 8px;
+}
+
+.page-404__art {
+  display: block;
+  margin: 0 auto 4px;
+  max-width: 100%;
+  height: auto;
+}
+
+.page-404__title {
+  font-family: 'Varela Round', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 3.4rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  background: linear-gradient(90deg, #3dd9b6, #4fc3f7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.page-404__desc {
+  margin: 12px 0 22px;
+  color: #8a949c;
+  font-size: 0.95rem;
+}
+
+.page-404__search {
+  max-width: 420px;
+  margin: 0 auto 18px;
+}
+
+.page-404__input {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(127, 127, 127, 0.28);
+  background: var(--color-card);
+  color: var(--color-text);
+  font-size: 0.92rem;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.page-404__input:hover {
+  border-color: #3dd9b6;
+  box-shadow: 0 0 0 3px rgba(61, 217, 182, 0.14);
+}
+
+.page-404__hint {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  color: #8a949c;
+}
+
+.page-404__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.page-404__links a {
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(127, 127, 127, 0.1);
+  color: var(--color-text);
+  font-size: 13px;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.page-404__links a:hover {
+  color: #12211d;
+  background: #3dd9b6;
+}
+
+
+
+/* --------------------------------------------------------------------------
+   17. 封面下滑提示
+   -------------------------------------------------------------------------- */
+.cover-scroll-hint {
+  position: relative;
+  display: flex;
+  margin: 22px auto 0;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  font-size: 13px;
+  backdrop-filter: blur(4px);
+  animation: cover-hint-float 2.4s ease-in-out infinite;
+  transition: background 0.2s ease;
+}
+
+.cover-scroll-hint:hover {
+  background: rgba(0, 0, 0, 0.42);
+}
+
+@keyframes cover-hint-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover-scroll-hint { animation: none; }
+}
+
+/* --------------------------------------------------------------------------
+   18. 首页卡片头图：主题默认 280px 太高，压到 170px 让列表更紧凑
+   -------------------------------------------------------------------------- */
+#l_main .headimg-a,
+.post-list .headimg-a {
+  height: 170px;
+}
+
+@media (max-width: 768px) {
+  #l_main .headimg-a,
+  .post-list .headimg-a {
+    height: 140px;
+  }
+}
+
+.post-list .headimg {
+  transform: none;
+  transition: transform 0.5s ease;
+}
+
+.post-list .post:hover .headimg {
+  transform: scale(1.06);
+}
+
+/* 卡片头图裁切时优先保留左侧（分类字标所在位置） */
+.post-list .headimg {
+  object-position: left center;
+}
+
+/* 手机端给底部播放器留出空间，避免遮住最后一段正文 */
+@media (max-width: 768px) {
+  #l_body {
+    padding-bottom: 44px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   19. 站内搜索页 /search/
+   -------------------------------------------------------------------------- */
+.page-search {
+  max-width: 100%;
+  margin: 8px 0 28px;
+  padding: 34px 28px 30px;
+  text-align: center;
+  border-radius: 14px;
+  border: 1px solid var(--block-border-color, rgba(125, 125, 125, .16));
+  background: var(--block-background, rgba(125, 125, 125, .04));
+}
+
+.page-search__icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  font-size: 22px;
+  color: #fff;
+  background: linear-gradient(135deg, #3dd9b6, #3dc7d9);
+  box-shadow: 0 10px 24px -10px rgba(61, 217, 182, .75);
+}
+
+.page-search__tip {
+  margin: 0 0 18px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--text-p2, #7f8c99);
+}
+
+.page-search__form {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.page-search .u-search-input {
+  width: 100%;
+  height: 46px;
+  padding: 0 16px;
+  font-size: 15px;
+  border-radius: 10px;
+  border: 1px solid var(--block-border-color, rgba(125, 125, 125, .22));
+  background: var(--card, #fff);
+  color: var(--text-p1, #333);
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+
+.page-search .u-search-input:focus {
+  outline: none;
+  border-color: #3dd9b6;
+  box-shadow: 0 0 0 3px rgba(61, 217, 182, .16);
+}
+
+.page-search__hot {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
+.page-search__hot-label {
+  font-size: 12px;
+  letter-spacing: .04em;
+  color: var(--text-p3, #a2acb6);
+  margin-right: 2px;
+}
+
+.page-search__chip {
+  display: inline-block;
+  padding: 5px 12px;
+  font-size: 12.5px;
+  border-radius: 999px;
+  color: var(--text-p1, #555);
+  background: rgba(61, 217, 182, .1);
+  border: 1px solid rgba(61, 217, 182, .25);
+  transition: all .22s ease;
+}
+
+.page-search__chip:hover {
+  color: #fff;
+  background: #3dd9b6;
+  border-color: #3dd9b6;
+}
+
+[data-theme="dark"] .page-search {
+  background: rgba(255, 255, 255, .035);
+}
+
+[data-theme="dark"] .page-search .u-search-input {
+  background: rgba(255, 255, 255, .06);
+}
+
+@media (max-width: 768px) {
+  .page-search {
+    padding: 26px 18px 24px;
+    border-radius: 12px;
+  }
+  .page-search__icon {
+    width: 48px;
+    height: 48px;
+    font-size: 19px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   20. 底部固定音乐播放器（aplayer.fixed）会压住页脚社交图标，给页脚让出高度
+   -------------------------------------------------------------------------- */
+footer.footer.clearfix {
+  padding-bottom: 54px;
+}
+
+/* 播放器条本身：让它在浅色页脚上也有一层底，避免文字直接压在图标上 */
+.aplayer.aplayer-fixed {
+  box-shadow: 0 -2px 16px rgba(0, 0, 0, 0.08);
+}
+
+@media (max-width: 768px) {
+  footer.footer.clearfix {
+    padding-bottom: 46px;
+  }
+}
+
+</style>
       <link rel="icon" type="image/svg+xml" href="/images/icon.svg">
       <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
       <link rel="apple-touch-icon" href="/assets/volantis-static/media/org.volantis/blog/favicon/apple-touch-icon.png">
       <link rel="manifest" href="/manifest.json">
       <meta name="theme-color" content="#3dd9b6">
+      <link rel="preload" as="image" href="/images/cover/home.jpg" fetchpriority="high">
   <!-- import head_end end -->
   <!-- Custom Files headEnd begin-->
   
@@ -2284,7 +3309,20 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
             
               <li>
                 <a class="menuitem flat-box faa-parent animated-hover"
-                href="/categories/" title="分类"
+                 title="归档"
+                  
+                  
+                  >
+                  <i class='fa-solid fa-archive fa-fw'></i>归档
+                </a>
+                
+                  <ul class="list-v">
+                    
+                      
+            
+              <li>
+                <a class="menuitem flat-box faa-parent animated-hover"
+                href="/categories/" title="按主题浏览全部文章"
                   
                   
                   
@@ -2296,12 +3334,12 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
               </li>
             
           
-          
-            
+                    
+                      
             
               <li>
                 <a class="menuitem flat-box faa-parent animated-hover"
-                href="/tags/" title="标签"
+                href="/tags/" title="按关键词找文章"
                   
                   
                   
@@ -2313,19 +3351,42 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
               </li>
             
           
-          
-            
+                    
+                      
             
               <li>
                 <a class="menuitem flat-box faa-parent animated-hover"
-                href="/archives/" title="归档"
+                href="/archives/" title="按时间线浏览"
                   
                   
                   
                     active-action="action-archives"
                   >
-                  <i class='fa-solid fa-archive fa-fw'></i>归档
+                  <i class='fa-solid fa-clock fa-fw'></i>归档
                 </a>
+                
+              </li>
+            
+          
+                    
+                      
+            
+              <li>
+                <a class="menuitem flat-box faa-parent animated-hover"
+                href="/search/" title="标题与正文全文检索"
+                  
+                  
+                  
+                    active-action="action-search"
+                  >
+                  <i class='fa-solid fa-magnifying-glass fa-fw'></i>搜索
+                </a>
+                
+              </li>
+            
+          
+                    
+                  </ul>
                 
               </li>
             
@@ -2432,7 +3493,20 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
             
               <li>
                 <a class="menuitem flat-box faa-parent animated-hover"
-                href="/categories/" title="分类"
+                 title="归档"
+                  
+                  
+                  >
+                  <i class='fa-solid fa-archive fa-fw'></i>归档
+                </a>
+                
+                  <ul class="list-v">
+                    
+                      
+            
+              <li>
+                <a class="menuitem flat-box faa-parent animated-hover"
+                href="/categories/" title="按主题浏览全部文章"
                   
                   
                   
@@ -2444,12 +3518,12 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
               </li>
             
           
-            
-              
+                    
+                      
             
               <li>
                 <a class="menuitem flat-box faa-parent animated-hover"
-                href="/tags/" title="标签"
+                href="/tags/" title="按关键词找文章"
                   
                   
                   
@@ -2461,19 +3535,42 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
               </li>
             
           
-            
-              
+                    
+                      
             
               <li>
                 <a class="menuitem flat-box faa-parent animated-hover"
-                href="/archives/" title="归档"
+                href="/archives/" title="按时间线浏览"
                   
                   
                   
                     active-action="action-archives"
                   >
-                  <i class='fa-solid fa-archive fa-fw'></i>归档
+                  <i class='fa-solid fa-clock fa-fw'></i>归档
                 </a>
+                
+              </li>
+            
+          
+                    
+                      
+            
+              <li>
+                <a class="menuitem flat-box faa-parent animated-hover"
+                href="/search/" title="标题与正文全文检索"
+                  
+                  
+                  
+                    active-action="action-search"
+                  >
+                  <i class='fa-solid fa-magnifying-glass fa-fw'></i>搜索
+                </a>
+                
+              </li>
+            
+          
+                    
+                  </ul>
                 
               </li>
             
@@ -2574,9 +3671,11 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
 
 
   
-    <span hidden>
-      <meta itemprop="image" content="/assets/volantis-static/media/org.volantis/blog/favicon/android-chrome-192x192.png">
-    </span>
+    <div class='headimg-div'>
+      <a class='headimg-a'>
+        <img itemprop="image" class='headimg' src='/images/covers/micro.svg'/>
+      </a>
+    </div>
   
   <div class="article-meta" id="top">
     
@@ -2685,15 +3784,15 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
 <li><strong>请求过滤</strong>：统一做鉴权、限流、日志、参数校验、跨域处理</li>
 <li><strong>负载均衡</strong>：集成注册中心，自动发现服务并做负载均衡转发</li>
 </ul>
-<blockquote>
+<div class="note blue">
 <p>面试考点：Gateway 和 Zuul 的区别</p>
 <ul>
 <li>Zuul 1.x 是 Servlet 阻塞模型，Gateway 是 WebFlux 非阻塞响应式，并发性能更高</li>
 <li>Gateway 内置更多断言、过滤器，生态更完善</li>
 <li>Zuul 已经停止迭代，Gateway 是当前微服务网关的主流方案</li>
 </ul>
-</blockquote>
-<h3 id="1-2-三大核心概念（必须背）"><a href="#1-2-三大核心概念（必须背）" class="headerlink" title="1.2 三大核心概念（必须背）"></a>1.2 三大核心概念（必须背）</h3><table>
+</div>
+<h3 id="1-2-三大核心概念（必须背）"><a href="#1-2-三大核心概念（必须背）" class="headerlink" title="1.2 三大核心概念（必须背）"></a>1.2 三大核心概念（必须背）</h3><div class="table-wrap"><table>
 <thead>
 <tr>
 <th>概念</th>
@@ -2716,26 +3815,26 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
 <td>请求转发前后做修改、校验、增强</td>
 <td>相当于 “拦截器”，改请求头、校验 Token 全靠它</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <h3 id="1-3-基础配置（工作最常用-YML-方式）"><a href="#1-3-基础配置（工作最常用-YML-方式）" class="headerlink" title="1.3 基础配置（工作最常用 YML 方式）"></a>1.3 基础配置（工作最常用 YML 方式）</h3><h4 id="第一步：引入依赖"><a href="#第一步：引入依赖" class="headerlink" title="第一步：引入依赖"></a>第一步：引入依赖</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">&lt;!-- Spring Cloud Gateway 核心依赖 --&gt;</span><br><span class="line">&lt;dependency&gt;</span><br><span class="line">    &lt;groupId&gt;org.springframework.cloud&lt;/groupId&gt;</span><br><span class="line">    &lt;artifactId&gt;spring-cloud-starter-gateway&lt;/artifactId&gt;</span><br><span class="line">&lt;/dependency&gt;</span><br><span class="line">&lt;!-- 结合 Nacos 服务发现，网关从注册中心拉取服务列表 --&gt;</span><br><span class="line">&lt;dependency&gt;</span><br><span class="line">    &lt;groupId&gt;com.alibaba.cloud&lt;/groupId&gt;</span><br><span class="line">    &lt;artifactId&gt;spring-cloud-starter-alibaba-nacos-discovery&lt;/artifactId&gt;</span><br><span class="line">&lt;/dependency&gt;</span><br></pre></td></tr></table></figure>
 
-<blockquote>
+<div class="note red">
 <p>⚠️ <strong>巨坑提醒</strong>：Gateway 底层是 WebFlux，<strong>绝对不能引入 <code>spring-boot-starter-web</code> 依赖</strong>，否则启动直接报错。如果报 <code>No ServletContext</code> 异常，99% 是加了 web 依赖。</p>
-</blockquote>
+</div>
 <h4 id="第二步：路由配置"><a href="#第二步：路由配置" class="headerlink" title="第二步：路由配置"></a>第二步：路由配置</h4><h5 id="方式-1：固定地址转发（仅测试用，生产不用）"><a href="#方式-1：固定地址转发（仅测试用，生产不用）" class="headerlink" title="方式 1：固定地址转发（仅测试用，生产不用）"></a>方式 1：固定地址转发（仅测试用，生产不用）</h5><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">spring:</span><br><span class="line">  cloud:</span><br><span class="line">    gateway:</span><br><span class="line">      routes:</span><br><span class="line">        - id: user-service-route # 路由唯一ID，随便写不重复就行</span><br><span class="line">          uri: http://localhost:8081 # 转发的目标固定地址</span><br><span class="line">          predicates:</span><br><span class="line">            - Path=/user/** # 断言：请求路径以/user开头，就走这条路由</span><br><span class="line">          filters:</span><br><span class="line">            - StripPrefix=1 # 过滤器：去掉路径第一层前缀 /user</span><br></pre></td></tr></table></figure>
 
 <h5 id="方式-2：结合-Nacos-服务发现转发（生产标准写法）"><a href="#方式-2：结合-Nacos-服务发现转发（生产标准写法）" class="headerlink" title="方式 2：结合 Nacos 服务发现转发（生产标准写法）"></a>方式 2：结合 Nacos 服务发现转发（<strong>生产标准写法</strong>）</h5><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">spring:</span><br><span class="line">  cloud:</span><br><span class="line">    gateway:</span><br><span class="line">      discovery:</span><br><span class="line">        locator:</span><br><span class="line">          enabled: true # 开启从注册中心动态创建路由</span><br><span class="line">          lower-case-service-id: true # 服务名自动转小写</span><br><span class="line">      routes:</span><br><span class="line">        - id: user-service-route</span><br><span class="line">          uri: lb://user-service # lb:// 代表从注册中心找服务名，自带负载均衡</span><br><span class="line">          predicates:</span><br><span class="line">            - Path=/user/**</span><br><span class="line">          filters:</span><br><span class="line">            - StripPrefix=1 # 去掉 /user 前缀，转发给后端就是 /xxx</span><br></pre></td></tr></table></figure>
 
-<blockquote>
+<div class="note theme">
 <p><strong>重点说明 StripPrefix&#x3D;1</strong>（90% 路由都会配）</p>
 <ul>
 <li>浏览器请求：<code>/user/getInfo</code></li>
 <li>网关匹配到路径，执行 StripPrefix&#x3D;1，砍掉第一段 <code>/user</code></li>
 <li>最终转发给 user-service 的路径：<code>/getInfo</code></li>
 </ul>
-</blockquote>
+</div>
 <hr>
-<h2 id="二、Gateway-过滤器体系（核心重点）"><a href="#二、Gateway-过滤器体系（核心重点）" class="headerlink" title="二、Gateway 过滤器体系（核心重点）"></a>二、Gateway 过滤器体系（核心重点）</h2><h3 id="2-1-过滤器两大分类"><a href="#2-1-过滤器两大分类" class="headerlink" title="2.1 过滤器两大分类"></a>2.1 过滤器两大分类</h3><table>
+<h2 id="二、Gateway-过滤器体系（核心重点）"><a href="#二、Gateway-过滤器体系（核心重点）" class="headerlink" title="二、Gateway 过滤器体系（核心重点）"></a>二、Gateway 过滤器体系（核心重点）</h2><h3 id="2-1-过滤器两大分类"><a href="#2-1-过滤器两大分类" class="headerlink" title="2.1 过滤器两大分类"></a>2.1 过滤器两大分类</h3><div class="table-wrap"><table>
 <thead>
 <tr>
 <th>类型</th>
@@ -2756,11 +3855,11 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
 <td>加 <code>@Component</code> 自动全局生效</td>
 <td>统一鉴权、全局日志、黑名单、限流</td>
 </tr>
-</tbody></table>
-<blockquote>
+</tbody></table></div>
+<div class="note blue">
 <p><strong>面试 &amp; 工作核心：GlobalFilter 全局过滤器</strong> 所有跨服务的全局统一逻辑，全部写在全局过滤器里，这是网关最核心的价值。</p>
-</blockquote>
-<h3 id="2-2-常用内置过滤器（工作直接用）"><a href="#2-2-常用内置过滤器（工作直接用）" class="headerlink" title="2.2 常用内置过滤器（工作直接用）"></a>2.2 常用内置过滤器（工作直接用）</h3><table>
+</div>
+<h3 id="2-2-常用内置过滤器（工作直接用）"><a href="#2-2-常用内置过滤器（工作直接用）" class="headerlink" title="2.2 常用内置过滤器（工作直接用）"></a>2.2 常用内置过滤器（工作直接用）</h3><div class="table-wrap"><table>
 <thead>
 <tr>
 <th>过滤器</th>
@@ -2793,7 +3892,7 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
 <td>重写请求路径</td>
 <td>路径映射转换</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <p>示例：给指定路由统一加请求头</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">filters:</span><br><span class="line">  - AddRequestHeader=X-Request-Source, gateway</span><br></pre></td></tr></table></figure>
 
@@ -2807,14 +3906,14 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
 <li>网关把携带用户信息的请求转发给下游微服务</li>
 <li>下游服务从请求头读取用户信息，存入本服务 ThreadLocal 使用</li>
 </ol>
-<blockquote>
+<div class="note theme">
 <p><strong>📌核心原理</strong>：ThreadLocal 只能在单个 JVM 进程内生效，跨微服务无法传递；<strong>跨服务信息传递靠 HTTP 请求头</strong>。</p>
-</blockquote>
+</div>
 <h3 id="3-2-完整代码：网关全局鉴权过滤器"><a href="#3-2-完整代码：网关全局鉴权过滤器" class="headerlink" title="3.2 完整代码：网关全局鉴权过滤器"></a>3.2 完整代码：网关全局鉴权过滤器</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br></pre></td><td class="code"><pre><span class="line">import org.springframework.cloud.gateway.filter.GatewayFilterChain;</span><br><span class="line">import org.springframework.cloud.gateway.filter.GlobalFilter;</span><br><span class="line">import org.springframework.core.Ordered;</span><br><span class="line">import org.springframework.http.HttpStatus;</span><br><span class="line">import org.springframework.http.server.reactive.ServerHttpRequest;</span><br><span class="line">import org.springframework.stereotype.Component;</span><br><span class="line">import org.springframework.web.server.ServerWebExchange;</span><br><span class="line">import reactor.core.publisher.Mono;</span><br><span class="line"></span><br><span class="line">/**</span><br><span class="line"> * 全局鉴权过滤器</span><br><span class="line"> * 所有请求都会经过这里，统一做登录校验和用户信息透传</span><br><span class="line"> */</span><br><span class="line">@Component</span><br><span class="line">public class AuthGlobalFilter implements GlobalFilter, Ordered &#123;</span><br><span class="line"></span><br><span class="line">    // 白名单路径：不需要登录就能直接访问的接口</span><br><span class="line">    private static final String[] WHITE_LIST = &#123;</span><br><span class="line">            &quot;/user/login&quot;,</span><br><span class="line">            &quot;/user/register&quot;,</span><br><span class="line">            &quot;/code/captcha&quot;</span><br><span class="line">    &#125;;</span><br><span class="line"></span><br><span class="line">    @Override</span><br><span class="line">    public Mono&lt;Void&gt; filter(ServerWebExchange exchange, GatewayFilterChain chain) &#123;</span><br><span class="line">        // 1. 获取请求对象</span><br><span class="line">        ServerHttpRequest request = exchange.getRequest();</span><br><span class="line">        String requestPath = request.getURI().getPath();</span><br><span class="line"></span><br><span class="line">        // 2. 白名单判断：路径匹配直接放行</span><br><span class="line">        for (String whitePath : WHITE_LIST) &#123;</span><br><span class="line">            if (requestPath.startsWith(whitePath)) &#123;</span><br><span class="line">                return chain.filter(exchange);</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">        // 3. 从请求头获取 Token</span><br><span class="line">        String token = request.getHeaders().getFirst(&quot;token&quot;);</span><br><span class="line"></span><br><span class="line">        // 4. Token为空，直接返回401未授权</span><br><span class="line">        if (token == null || token.trim().isEmpty()) &#123;</span><br><span class="line">            exchange.getResponse().setStatusCode(HttpStatus.UNAUTHORIZED);</span><br><span class="line">            return exchange.getResponse().setComplete();</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">        // 5. 校验Token并解析用户信息（实际项目替换成你的JWT工具类）</span><br><span class="line">        Long userId = parseToken(token);</span><br><span class="line">        if (userId == null) &#123;</span><br><span class="line">            exchange.getResponse().setStatusCode(HttpStatus.UNAUTHORIZED);</span><br><span class="line">            return exchange.getResponse().setComplete();</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">        // 6. 【核心】把用户信息写入请求头，传递给下游微服务</span><br><span class="line">        ServerHttpRequest newRequest = request.mutate()</span><br><span class="line">                .header(&quot;X-User-Id&quot;, userId.toString())</span><br><span class="line">                .header(&quot;X-User-Name&quot;, &quot;admin&quot;) // 实际从Token中解析</span><br><span class="line">                .build();</span><br><span class="line"></span><br><span class="line">        // 7. 构建新的交换对象，继续向下执行过滤器链</span><br><span class="line">        ServerWebExchange newExchange = exchange.mutate().request(newRequest).build();</span><br><span class="line">        return chain.filter(newExchange);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    /**</span><br><span class="line">     * 模拟Token解析，实际项目替换为JWT工具类解析</span><br><span class="line">     * 校验签名、过期时间，解析成功返回用户ID，失败返回null</span><br><span class="line">     */</span><br><span class="line">    private Long parseToken(String token) &#123;</span><br><span class="line">        try &#123;</span><br><span class="line">            // 模拟逻辑：token等于&quot;123456&quot;视为合法，用户ID为1001</span><br><span class="line">            if (&quot;123456&quot;.equals(token)) &#123;</span><br><span class="line">                return 1001L;</span><br><span class="line">            &#125;</span><br><span class="line">        &#125; catch (Exception e) &#123;</span><br><span class="line">            return null;</span><br><span class="line">        &#125;</span><br><span class="line">        return null;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    /**</span><br><span class="line">     * 过滤器执行顺序</span><br><span class="line">     * 数字越小，优先级越高，越先执行</span><br><span class="line">     * 鉴权过滤器需要最先执行，所以给一个较小的数字</span><br><span class="line">     */</span><br><span class="line">    @Override</span><br><span class="line">    public int getOrder() &#123;</span><br><span class="line">        return -100;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
-<h3 id="3-3-下游微服务接收用户信息"><a href="#3-3-下游微服务接收用户信息" class="headerlink" title="3.3 下游微服务接收用户信息"></a>3.3 下游微服务接收用户信息</h3><blockquote>
+<h3 id="3-3-下游微服务接收用户信息"><a href="#3-3-下游微服务接收用户信息" class="headerlink" title="3.3 下游微服务接收用户信息"></a>3.3 下游微服务接收用户信息</h3><div class="note red">
 <p>注意：Spring Boot 3.x 全面使用 Jakarta 替代 javax，以下代码均已适配 下游服务从请求头取出用户信息，存入本服务 ThreadLocal，供业务层代码直接调用。</p>
-</blockquote>
+</div>
 <h4 id="第一步：用户上下文工具类"><a href="#第一步：用户上下文工具类" class="headerlink" title="第一步：用户上下文工具类"></a>第一步：用户上下文工具类</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line">/**</span><br><span class="line"> * 用户上下文工具类</span><br><span class="line"> * 基于ThreadLocal，仅在当前服务的当前线程内有效</span><br><span class="line"> */</span><br><span class="line">public class UserContextHolder &#123;</span><br><span class="line">    private static final ThreadLocal&lt;Long&gt; USER_ID = new ThreadLocal&lt;&gt;();</span><br><span class="line"></span><br><span class="line">    public static void setUserId(Long userId) &#123;</span><br><span class="line">        USER_ID.set(userId);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    public static Long getUserId() &#123;</span><br><span class="line">        return USER_ID.get();</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    // 请求结束必须清理，防止内存泄漏和线程复用数据串扰</span><br><span class="line">    public static void clear() &#123;</span><br><span class="line">        USER_ID.remove();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
 <h4 id="第二步：SpringMVC-拦截器"><a href="#第二步：SpringMVC-拦截器" class="headerlink" title="第二步：SpringMVC 拦截器"></a>第二步：SpringMVC 拦截器</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line">import org.springframework.web.servlet.HandlerInterceptor;</span><br><span class="line">import jakarta.servlet.http.HttpServletRequest;</span><br><span class="line">import jakarta.servlet.http.HttpServletResponse;</span><br><span class="line"></span><br><span class="line">public class UserInfoInterceptor implements HandlerInterceptor &#123;</span><br><span class="line">    @Override</span><br><span class="line">    public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) &#123;</span><br><span class="line">        // 从请求头取出网关透传过来的用户ID</span><br><span class="line">        String userIdStr = request.getHeader(&quot;X-User-Id&quot;);</span><br><span class="line">        if (userIdStr != null &amp;&amp; !userIdStr.isEmpty()) &#123;</span><br><span class="line">            UserContextHolder.setUserId(Long.valueOf(userIdStr));</span><br><span class="line">        &#125;</span><br><span class="line">        return true;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    @Override</span><br><span class="line">    public void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler, Exception ex) &#123;</span><br><span class="line">        // 请求结束清理ThreadLocal</span><br><span class="line">        UserContextHolder.clear();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
@@ -2843,9 +3942,9 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
 </ol>
 <h3 id="4-4-为什么-Gateway-里不能用普通-ThreadLocal？"><a href="#4-4-为什么-Gateway-里不能用普通-ThreadLocal？" class="headerlink" title="4.4 为什么 Gateway 里不能用普通 ThreadLocal？"></a>4.4 为什么 Gateway 里不能用普通 ThreadLocal？</h3><p><strong>Gateway 底层是 WebFlux 响应式编程，线程是池化复用的</strong>，同一个线程会处理多个请求，普通 ThreadLocal 会出现数据串扰（A 用户的信息跑到 B 用户的请求里）。 WebFlux 内部上下文用 <code>Reactor Context</code> 传递，但也只能在网关内部链路有效，无法跨服务传递。</p>
 <hr>
-<h2 id="五、Nacos-配置中心（Spring-Boot-3-x-原生写法，无-bootstrap-yml）"><a href="#五、Nacos-配置中心（Spring-Boot-3-x-原生写法，无-bootstrap-yml）" class="headerlink" title="五、Nacos 配置中心（Spring Boot 3.x 原生写法，无 bootstrap.yml）"></a>五、Nacos 配置中心（Spring Boot 3.x 原生写法，无 bootstrap.yml）</h2><blockquote>
+<h2 id="五、Nacos-配置中心（Spring-Boot-3-x-原生写法，无-bootstrap-yml）"><a href="#五、Nacos-配置中心（Spring-Boot-3-x-原生写法，无-bootstrap-yml）" class="headerlink" title="五、Nacos 配置中心（Spring Boot 3.x 原生写法，无 bootstrap.yml）"></a>五、Nacos 配置中心（Spring Boot 3.x 原生写法，无 bootstrap.yml）</h2><div class="note cyan">
 <p>前置说明：Spring Boot 3.0 开始，Spring Cloud 默认禁用了 Bootstrap 上下文，不再自动加载 <code>bootstrap.yml</code>，官方推荐使用 <code>spring.config.import</code> 机制导入远程配置。</p>
-</blockquote>
+</div>
 <h3 id="5-1-什么是配置中心"><a href="#5-1-什么是配置中心" class="headerlink" title="5.1 什么是配置中心"></a>5.1 什么是配置中心</h3><p>把各个微服务的配置文件（yml）统一放到 Nacos 服务器上集中管理，不用每个服务本地写配置。 核心价值：</p>
 <ul>
 <li><strong>动态刷新</strong>：修改配置不用重启服务，实时生效</li>
@@ -2854,9 +3953,9 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
 </ul>
 <h3 id="5-2-快速接入（Spring-Boot-3-x-标准写法）"><a href="#5-2-快速接入（Spring-Boot-3-x-标准写法）" class="headerlink" title="5.2 快速接入（Spring Boot 3.x 标准写法）"></a>5.2 快速接入（Spring Boot 3.x 标准写法）</h3><h4 id="第一步：引入依赖-1"><a href="#第一步：引入依赖-1" class="headerlink" title="第一步：引入依赖"></a>第一步：引入依赖</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">&lt;!-- Nacos 配置中心 --&gt;</span><br><span class="line">&lt;dependency&gt;</span><br><span class="line">    &lt;groupId&gt;com.alibaba.cloud&lt;/groupId&gt;</span><br><span class="line">    &lt;artifactId&gt;spring-cloud-starter-alibaba-nacos-config&lt;/artifactId&gt;</span><br><span class="line">&lt;/dependency&gt;</span><br></pre></td></tr></table></figure>
 
-<blockquote>
+<div class="note red">
 <p>⚠️ 版本提醒：Spring Boot 3.2.x 必须搭配 Spring Cloud Alibaba <strong>2023.0.1.x</strong> 及以上版本</p>
-</blockquote>
+</div>
 <h4 id="第二步：application-yml-配置（完全不需要-bootstrap-yml）"><a href="#第二步：application-yml-配置（完全不需要-bootstrap-yml）" class="headerlink" title="第二步：application.yml 配置（完全不需要 bootstrap.yml）"></a>第二步：application.yml 配置（完全不需要 bootstrap.yml）</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line">spring:</span><br><span class="line">  application:</span><br><span class="line">    name: user-service # 服务名，和Nacos配置的DataId对应</span><br><span class="line"></span><br><span class="line">  cloud:</span><br><span class="line">    nacos:</span><br><span class="line">      server-addr: localhost:8848 # Nacos服务器地址</span><br><span class="line">      config:</span><br><span class="line">        file-extension: yaml  # 配置文件格式</span><br><span class="line">        namespace: dev        # 命名空间，区分环境</span><br><span class="line">        group: DEFAULT_GROUP  # 分组</span><br><span class="line">        refresh-enabled: true # 开启动态刷新，默认true</span><br><span class="line"></span><br><span class="line">  # 【核心】导入Nacos远程配置</span><br><span class="line">  config:</span><br><span class="line">    import:</span><br><span class="line">      # 加载当前服务专属配置</span><br><span class="line">      - nacos:$&#123;spring.application.name&#125;.$&#123;spring.cloud.nacos.config.file-extension&#125;</span><br><span class="line">      # 加载公共共享配置，多个可继续追加</span><br><span class="line">      - nacos:common.yaml?group=DEFAULT_GROUP&amp;refresh=true</span><br></pre></td></tr></table></figure>
 
 <h4 id="第三步：Nacos-控制台新建配置"><a href="#第三步：Nacos-控制台新建配置" class="headerlink" title="第三步：Nacos 控制台新建配置"></a>第三步：Nacos 控制台新建配置</h4><ul>
@@ -2905,7 +4004,7 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
       <i class="fa-solid fa-bookmark fa-fw" aria-hidden="true"></i><span>相关文章</span>
     </section>
     <section class='body'>
-      <div class="vlts-rps"><a class="item" href="/2023/11/25/Nacos完成服务注册与发现/" title="Nacos完成服务注册与发现" rel="bookmark "><span class="title">Nacos完成服务注册与发现</span></a><a class="item" href="/2023/11/25/Nacos基于SpringCloud/" title="Nacos基于SpringCloud" rel="bookmark "><span class="title">Nacos基于SpringCloud</span></a><a class="item" href="/2026/08/30/SpringCloud服务调用与注册中心：RestTemplate + Nacos + OpenFeign/" title="SpringCloud服务调用与注册中心：RestTemplate + Nacos + OpenFeign" rel="bookmark "><span class="title">SpringCloud服务调用与注册中心：RestTemplate + Nacos + OpenFeign</span></a><a class="item" href="/2026/09/01/服务雪崩 · Sentinel熔断降级 · Seata分布式事务/" title="服务雪崩 · Sentinel熔断降级 · Seata分布式事务" rel="bookmark "><span class="title">服务雪崩 · Sentinel熔断降级 · Seata分布式事务</span></a></div></section></div>
+      <div class="vlts-rps"><a class="item" href="/2023/11/25/Nacos基于SpringCloud/" title="Nacos基于SpringCloud" rel="bookmark "><span class="title">Nacos基于SpringCloud</span></a><a class="item" href="/2023/11/25/Nacos完成服务注册与发现/" title="Nacos完成服务注册与发现" rel="bookmark "><span class="title">Nacos完成服务注册与发现</span></a><a class="item" href="/2026/08/30/SpringCloud服务调用与注册中心：RestTemplate + Nacos + OpenFeign/" title="SpringCloud服务调用与注册中心：RestTemplate + Nacos + OpenFeign" rel="bookmark "><span class="title">SpringCloud服务调用与注册中心：RestTemplate + Nacos + OpenFeign</span></a><a class="item" href="/2026/09/01/服务雪崩 · Sentinel熔断降级 · Seata分布式事务/" title="服务雪崩 · Sentinel熔断降级 · Seata分布式事务" rel="bookmark "><span class="title">服务雪崩 · Sentinel熔断降级 · Seata分布式事务</span></a></div></section></div>
       
       <!-- 版权声明组件 -->
       
@@ -3386,20 +4485,6 @@ window.matchMedia('(prefers-color-scheme: light)').addListener(darkModelListener
 
 
 
-  
-
-<script>
-  window.FPConfig = {
-	delay: 0,
-	ignoreKeywords: ["#"],
-	maxRPS: 6,
-	hoverDelay: 0
-  };
-</script>
-<script defer src="/assets/volantis-static/libs/flying-pages/flying-pages.min.js"></script>
-
-
-
 
 
    <script type="text/javascript">
@@ -3776,7 +4861,7 @@ window.matchMedia('(prefers-color-scheme: light)').addListener(darkModelListener
 </script>
 
 
-  <script type="application/ld+json">[{"@context":"http://schema.org","@type":"Organization","name":"myblog","url":"https://ChenRong-HN.github.io/","logo":{"@type":"ImageObject","url":"/assets/volantis-static/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},{"@context":"http://schema.org","@type":"Person","name":"ChenRong","image":{"@type":"ImageObject","url":"/assets/volantis-static/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://ChenRong-HN.github.io/","sameAs":["https://github.com/volantis-x"],"description":"test description"},{"@context":"http://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"https://ChenRong-HN.github.io/","name":"myblog"}},{"@type":"ListItem","position":2,"item":{"@id":"https://ChenRong-HN.github.io/categories/微服务/","name":"微服务"}},{"@type":"ListItem","position":3,"item":{"@id":"https://ChenRong-HN.github.io/2026/08/31/Gateway + Nacos 配置中心/","name":"Gateway + Nacos 配置中心"}}]},{"@context":"http://schema.org","@type":"WebSite","name":"myblog","url":"https://ChenRong-HN.github.io/","keywords":null,"description":"test description","author":{"@type":"Person","name":"ChenRong","image":{"@type":"ImageObject","url":"/assets/volantis-static/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://ChenRong-HN.github.io/","description":"test description"},"publisher":{"@type":"Organization","name":"myblog","url":"https://ChenRong-HN.github.io/","logo":{"@type":"ImageObject","url":"/assets/volantis-static/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},"potentialAction":{"@type":"SearchAction","name":"Site Search","target":{"@type":"EntryPoint","urlTemplate":"https://ChenRong-HN.github.io?s={search_term_string}"},"query-input":"required name=search_term_string"}},{"@context":"http://schema.org","@type":"BlogPosting","headline":"Gateway + Nacos 配置中心","description":"test description","inLanguage":"zh-CN","mainEntityOfPage":{"@type":"WebPage","@id":"https://chenrong-hn.github.io/2026/08/31/Gateway%20+%20Nacos%20%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83/"},"author":{"@type":"Person","name":"ChenRong","image":{"@type":"ImageObject","url":"/assets/volantis-static/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://ChenRong-HN.github.io/"},"publisher":{"@type":"Organization","name":"myblog","logo":{"@type":"ImageObject","url":"/assets/volantis-static/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},"url":"https://chenrong-hn.github.io/2026/08/31/Gateway%20+%20Nacos%20%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83/","wordCount":0,"datePublished":"2026-08-31T13:20:46.000Z","dateModified":"2026-08-31T13:20:46.000Z","articleSection":"微服务","keywords":"gateway,nacos,配置中心","image":{"@type":"ImageObject","url":"/assets/volantis-static/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}}]</script>
+  <script type="application/ld+json">[{"@context":"http://schema.org","@type":"Organization","name":"myblog","url":"https://ChenRong-HN.github.io/","logo":{"@type":"ImageObject","url":"/assets/volantis-static/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},{"@context":"http://schema.org","@type":"Person","name":"ChenRong","image":{"@type":"ImageObject","url":"/assets/volantis-static/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://ChenRong-HN.github.io/","sameAs":["https://github.com/volantis-x"],"description":"test description"},{"@context":"http://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"https://ChenRong-HN.github.io/","name":"myblog"}},{"@type":"ListItem","position":2,"item":{"@id":"https://ChenRong-HN.github.io/categories/微服务/","name":"微服务"}},{"@type":"ListItem","position":3,"item":{"@id":"https://ChenRong-HN.github.io/2026/08/31/Gateway + Nacos 配置中心/","name":"Gateway + Nacos 配置中心"}}]},{"@context":"http://schema.org","@type":"WebSite","name":"myblog","url":"https://ChenRong-HN.github.io/","keywords":null,"description":"test description","author":{"@type":"Person","name":"ChenRong","image":{"@type":"ImageObject","url":"/assets/volantis-static/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://ChenRong-HN.github.io/","description":"test description"},"publisher":{"@type":"Organization","name":"myblog","url":"https://ChenRong-HN.github.io/","logo":{"@type":"ImageObject","url":"/assets/volantis-static/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},"potentialAction":{"@type":"SearchAction","name":"Site Search","target":{"@type":"EntryPoint","urlTemplate":"https://ChenRong-HN.github.io?s={search_term_string}"},"query-input":"required name=search_term_string"}},{"@context":"http://schema.org","@type":"BlogPosting","headline":"Gateway + Nacos 配置中心","description":"test description","inLanguage":"zh-CN","mainEntityOfPage":{"@type":"WebPage","@id":"https://chenrong-hn.github.io/2026/08/31/Gateway%20+%20Nacos%20%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83/"},"author":{"@type":"Person","name":"ChenRong","image":{"@type":"ImageObject","url":"/assets/volantis-static/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://ChenRong-HN.github.io/"},"publisher":{"@type":"Organization","name":"myblog","logo":{"@type":"ImageObject","url":"/assets/volantis-static/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},"url":"https://chenrong-hn.github.io/2026/08/31/Gateway%20+%20Nacos%20%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83/","wordCount":0,"datePublished":"2026-08-31T13:20:46.000Z","dateModified":"2026-08-31T13:20:46.000Z","articleSection":"微服务","keywords":"gateway,nacos,配置中心","image":{"@type":"ImageObject","url":"/images/covers/micro.svg","width":1024,"height":768}}]</script>
 
 
 

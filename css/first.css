@@ -816,14 +816,14 @@ button {
 }
 @font-face {
   font-family: 'UbuntuMono';
-  src: url("/assets/volantis-static/media/fonts/UbuntuMono/UbuntuMono-Regular.ttf");
+  src: url("/assets/volantis-static/media/fonts/UbuntuMono/UbuntuMono-Regular.woff2");
   font-weight: 'normal';
   font-style: 'normal';
   font-display: swap;
 }
 @font-face {
   font-family: 'Varela Round';
-  src: url("/assets/volantis-static/media/fonts/VarelaRound/VarelaRound-Regular.ttf");
+  src: url("/assets/volantis-static/media/fonts/VarelaRound/VarelaRound-Regular.woff2");
   font-weight: 'normal';
   font-style: 'normal';
   font-display: swap;
