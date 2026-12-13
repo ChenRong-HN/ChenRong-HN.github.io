@@ -9,10 +9,12 @@
   <link rel="canonical" href="https://ChenRong-HN.github.io/page/3/"/>
   <!-- 渲染优化 -->
     <meta http-equiv='x-dns-prefetch-control' content='on' />
-      <link rel='dns-prefetch' href='https://unpkg.com'>
-      <link rel="preconnect" href="https://unpkg.com" crossorigin>
-      <link rel='dns-prefetch' href='https://cdn.bootcdn.net'>
-      <link rel="preconnect" href="https://cdn.bootcdn.net" crossorigin>
+      <link rel='dns-prefetch' href='https://avatars.githubusercontent.com'>
+      <link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
+      <link rel='dns-prefetch' href='https://gcore.jsdelivr.net'>
+      <link rel="preconnect" href="https://gcore.jsdelivr.net" crossorigin>
+      <link rel='dns-prefetch' href='https://sdk.jinrishici.com'>
+      <link rel="preconnect" href="https://sdk.jinrishici.com" crossorigin>
   <meta name="renderer" content="webkit">
   <meta name="force-rendering" content="webkit">
   <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
@@ -28,8 +30,8 @@
   
   <!-- Custom Files headBegin end-->
   <link rel="preload" href="/css/style.css" as="style">
-  <link rel="preload" href="https://unpkg.com/volantis-static@0.0.1660614606622/media/fonts/VarelaRound/VarelaRound-Regular.ttf" as="font" type="font/ttf" crossorigin="anonymous">
-<link rel="preload" href="https://unpkg.com/volantis-static@0.0.1660614606622/media/fonts/UbuntuMono/UbuntuMono-Regular.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+  <link rel="preload" href="/assets/volantis-static/media/fonts/VarelaRound/VarelaRound-Regular.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+<link rel="preload" href="/assets/volantis-static/media/fonts/UbuntuMono/UbuntuMono-Regular.ttf" as="font" type="font/ttf" crossorigin="anonymous">
 
   <!-- feed -->
       <link rel="alternate" href="/atom.xml" title="myblog" type="application/atom+xml">
@@ -44,10 +46,10 @@
 <meta property="og:site_name" content="myblog">
 <meta property="og:description" content="test description">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png">
+<meta property="og:image" content="https://chenrong-hn.github.io/assets/volantis-static/media/org.volantis/blog/favicon/android-chrome-192x192.png">
 <meta property="article:author" content="ChenRong">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png">
+<meta name="twitter:image" content="https://chenrong-hn.github.io/assets/volantis-static/media/org.volantis/blog/favicon/android-chrome-192x192.png">
   <style>
     /* 首屏样式 */
     #safearea {
@@ -868,14 +870,14 @@ button {
 }
 @font-face {
   font-family: 'UbuntuMono';
-  src: url("https://unpkg.com/volantis-static@0.0.1660614606622/media/fonts/UbuntuMono/UbuntuMono-Regular.ttf");
+  src: url("/assets/volantis-static/media/fonts/UbuntuMono/UbuntuMono-Regular.ttf");
   font-weight: 'normal';
   font-style: 'normal';
   font-display: swap;
 }
 @font-face {
   font-family: 'Varela Round';
-  src: url("https://unpkg.com/volantis-static@0.0.1660614606622/media/fonts/VarelaRound/VarelaRound-Regular.ttf");
+  src: url("/assets/volantis-static/media/fonts/VarelaRound/VarelaRound-Regular.ttf");
   font-weight: 'normal';
   font-style: 'normal';
   font-display: swap;
@@ -1981,7 +1983,7 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
   volantis.import = {
     jQuery: () => {
       if (typeof jQuery == "undefined") {
-        return volantis.js("https://cdn.bootcdn.net/ajax/libs/jquery/3.7.1/jquery.min.js")
+        return volantis.js("/assets/cdnjs/jquery/3.7.1/jquery.min.js")
       } else {
         return new Promise(resolve => {
           resolve()
@@ -2137,11 +2139,11 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
   /******************************************************************************/
   //图像加载出错时的处理
   function errorImgAvatar(img) {
-    img.src = "https://unpkg.com/volantis-static@0.0.1660614606622/media/placeholder/avatar/round/3442075.svg";
+    img.src = "/assets/volantis-static/media/placeholder/avatar/round/3442075.svg";
     img.onerror = null;
   }
   function errorImgCover(img) {
-    img.src = "https://unpkg.com/volantis-static@0.0.1660614606622/media/placeholder/cover/76b86c0226ffd.svg";
+    img.src = "/assets/volantis-static/media/placeholder/cover/76b86c0226ffd.svg";
     img.onerror = null;
   }
   /******************************************************************************/
@@ -2156,13 +2158,13 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
   volantis.GLOBAL_CONFIG ={
     root: '/',
     debug: "env",
-    default: {"avatar":"https://unpkg.com/volantis-static@0.0.1660614606622/media/placeholder/avatar/round/3442075.svg","link":"https://unpkg.com/volantis-static@0.0.1660614606622/media/placeholder/link/8f277b4ee0ecd.svg","cover":"https://unpkg.com/volantis-static@0.0.1660614606622/media/placeholder/cover/76b86c0226ffd.svg","image":"https://unpkg.com/volantis-static@0.0.1660614606622/media/placeholder/image/2659360.svg"},
-    lastupdate: new Date(1797145701901),
+    default: {"avatar":"/assets/volantis-static/media/placeholder/avatar/round/3442075.svg","link":"/assets/volantis-static/media/placeholder/link/8f277b4ee0ecd.svg","cover":"/assets/volantis-static/media/placeholder/cover/76b86c0226ffd.svg","image":"/assets/volantis-static/media/placeholder/image/2659360.svg"},
+    lastupdate: new Date(1797146361997),
     cdn: {
-      izitoast_css: 'https://cdn.bootcdn.net/ajax/libs/izitoast/1.4.0/css/iziToast.min.css',
-      izitoast_js: 'https://cdn.bootcdn.net/ajax/libs/izitoast/1.4.0/js/iziToast.min.js',
-      fancybox_css: 'https://cdn.bootcdn.net/ajax/libs/fancyapps-ui/5.0.26/fancybox/fancybox.min.css',
-      fancybox_js: 'https://cdn.bootcdn.net/ajax/libs/fancyapps-ui/5.0.26/fancybox/fancybox.umd.min.js'
+      izitoast_css: '/assets/cdnjs/izitoast/1.4.0/css/iziToast.min.css',
+      izitoast_js: '/assets/cdnjs/izitoast/1.4.0/js/iziToast.min.js',
+      fancybox_css: '/assets/cdnjs/fancyapps-ui/5.0.26/fancybox/fancybox.min.css',
+      fancybox_js: '/assets/cdnjs/fancyapps-ui/5.0.26/fancybox/fancybox.umd.min.js'
     },
     sidebar: {
       for_page: ["blogger","category","tagcloud","text","webinfo","lastupdate"],
@@ -2237,7 +2239,7 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
         
         <a class="title flat-box" target="_self" href='/'>
           
-            <img no-lazy class='logo' src='https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/Logo-NavBar@3x.png'/>
+            <img no-lazy class='logo' src='/assets/volantis-static/media/org.volantis/blog/Logo-NavBar@3x.png'/>
           
           
           
@@ -2521,71 +2523,6 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
         
           <div class='post-wrapper'>
             <div class="post post-v3 white-box reveal shadow floatable blur"  itemscope itemtype="http://schema.org/Article" >
-  <link itemprop="mainEntityOfPage" href="https://chenrong-hn.github.io/2024/11/18/散列冲突（Hash冲突）/">
-  <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-    <meta itemprop="name" content="myblog">
-  </span>
-  <span hidden itemprop="post" itemscope itemtype="http://schema.org/Post">
-    <meta itemprop="name" content="myblog">
-    <meta itemprop="description" content="test description">
-  </span>
-  
-  
-  
-    <span hidden>
-      <meta itemprop="image" content="https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png">
-    </span>
-  
-  
-    
-    <h2 class="article-title"  itemprop="name headline">
-      <a href="/2024/11/18/%E6%95%A3%E5%88%97%E5%86%B2%E7%AA%81%EF%BC%88Hash%E5%86%B2%E7%AA%81%EF%BC%89/"  itemprop="url">
-        散列冲突（Hash冲突）
-      </a>
-    </h2>
-  
-  <div class='md article-desc' itemprop="articleBody">
-    
-      
-        散列冲突（Hash冲突）HashHash叫做散列表，就是把任意长度的输入，通过散列算法，变成固定长度的输出，该输出结果是散列值。这种转换是一种压缩映射，散列表的空间通常小于输入空间，不同的输入可能会有相同的输出，所以不能从散列表来唯一的确定输入值，这就出现了Hash冲突。
-
-Hash冲突：根据key即经过一个函数得到的结果作为地址去存放当前的key value键值对（这是hashmap的存值...
-      
-    
-  </div>
-  
-    <div class='meta-v3' line_style='solid'>
-      <div>
-        
-        <time itemprop="dateCreated datePublished" datetime="2024-11-18T12:00:00+08:00">2024-11-18</time>
-        
-          <span class="dot"></span>
-          <a class="category-link" href="/categories/Java%E5%9F%BA%E7%A1%80/">Java基础</a>
-          
-            <span hidden itemprop="about" itemscope itemtype="http://schema.org/Thing">
-              <a href="/categories/Java%E5%9F%BA%E7%A1%80/" itemprop="url"><span itemprop="name">Java基础</span></a>
-            </span>
-          
-        
-      </div>
-      
-        <div>
-          <a class='readmore' href='/2024/11/18/%E6%95%A3%E5%88%97%E5%86%B2%E7%AA%81%EF%BC%88Hash%E5%86%B2%E7%AA%81%EF%BC%89/' itemprop="url">
-            阅读全文
-          </a>
-        </div>
-      
-    </div>
-  
-
-</div>
-
-          </div>
-        
-      
-        
-          <div class='post-wrapper'>
-            <div class="post post-v3 white-box reveal shadow floatable blur"  itemscope itemtype="http://schema.org/Article" >
   <link itemprop="mainEntityOfPage" href="https://chenrong-hn.github.io/2024/11/18/数据库中的脏读、幻读、不可重复读/">
   <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
     <meta itemprop="name" content="myblog">
@@ -2598,7 +2535,7 @@ Hash冲突：根据key即经过一个函数得到的结果作为地址去存放�
   
   
     <span hidden>
-      <meta itemprop="image" content="https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png">
+      <meta itemprop="image" content="/assets/volantis-static/media/org.volantis/blog/favicon/android-chrome-192x192.png">
     </span>
   
   
@@ -2655,6 +2592,72 @@ Hash冲突：根据key即经过一个函数得到的结果作为地址去存放�
         
           <div class='post-wrapper'>
             <div class="post post-v3 white-box reveal shadow floatable blur"  itemscope itemtype="http://schema.org/Article" >
+  <link itemprop="mainEntityOfPage" href="https://chenrong-hn.github.io/2024/11/18/双亲委派机制/">
+  <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+    <meta itemprop="name" content="myblog">
+  </span>
+  <span hidden itemprop="post" itemscope itemtype="http://schema.org/Post">
+    <meta itemprop="name" content="myblog">
+    <meta itemprop="description" content="test description">
+  </span>
+  
+  
+  
+    <span hidden>
+      <meta itemprop="image" content="/assets/volantis-static/media/org.volantis/blog/favicon/android-chrome-192x192.png">
+    </span>
+  
+  
+    
+    <h2 class="article-title"  itemprop="name headline">
+      <a href="/2024/11/18/%E5%8F%8C%E4%BA%B2%E5%A7%94%E6%B4%BE%E6%9C%BA%E5%88%B6/"  itemprop="url">
+        双亲委派机制
+      </a>
+    </h2>
+  
+  <div class='md article-desc' itemprop="articleBody">
+    
+      
+        双亲委派机制双亲委派机制与**ClassLoader（类加载器）**相联系。
+java时运行在java的虚拟机（JVM）中的，但是他是如何运行在JVM中的呢？我们在IDE中编写的Java源代码被编译器编译成**.class**的字节码文件。然后又我们的ClassLoader负责将这些字节码文件给加载到JVM中去执行。
+
+BootstrapClassLoader：主要负责加载核心的类库（jav...
+      
+    
+  </div>
+  
+    <div class='meta-v3' line_style='solid'>
+      <div>
+        
+        <time itemprop="dateCreated datePublished" datetime="2024-11-18T12:00:00+08:00">2024-11-18</time>
+        
+          <span class="dot"></span>
+          <a class="category-link" href="/categories/Java%E5%9F%BA%E7%A1%80/">Java基础</a>
+          
+            <span hidden itemprop="about" itemscope itemtype="http://schema.org/Thing">
+              <a href="/categories/Java%E5%9F%BA%E7%A1%80/" itemprop="url"><span itemprop="name">Java基础</span></a>
+            </span>
+          
+        
+      </div>
+      
+        <div>
+          <a class='readmore' href='/2024/11/18/%E5%8F%8C%E4%BA%B2%E5%A7%94%E6%B4%BE%E6%9C%BA%E5%88%B6/' itemprop="url">
+            阅读全文
+          </a>
+        </div>
+      
+    </div>
+  
+
+</div>
+
+          </div>
+        
+      
+        
+          <div class='post-wrapper'>
+            <div class="post post-v3 white-box reveal shadow floatable blur"  itemscope itemtype="http://schema.org/Article" >
   <link itemprop="mainEntityOfPage" href="https://chenrong-hn.github.io/2024/11/18/消息队列/">
   <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
     <meta itemprop="name" content="myblog">
@@ -2667,7 +2670,7 @@ Hash冲突：根据key即经过一个函数得到的结果作为地址去存放�
   
   
     <span hidden>
-      <meta itemprop="image" content="https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png">
+      <meta itemprop="image" content="/assets/volantis-static/media/org.volantis/blog/favicon/android-chrome-192x192.png">
     </span>
   
   
@@ -2733,7 +2736,7 @@ Hash冲突：根据key即经过一个函数得到的结果作为地址去存放�
   
   
     <span hidden>
-      <meta itemprop="image" content="https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png">
+      <meta itemprop="image" content="/assets/volantis-static/media/org.volantis/blog/favicon/android-chrome-192x192.png">
     </span>
   
   
@@ -2803,7 +2806,7 @@ Hash冲突：根据key即经过一个函数得到的结果作为地址去存放�
   
   
     <span hidden>
-      <meta itemprop="image" content="https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png">
+      <meta itemprop="image" content="/assets/volantis-static/media/org.volantis/blog/favicon/android-chrome-192x192.png">
     </span>
   
   
@@ -2866,7 +2869,7 @@ Hash冲突：根据key即经过一个函数得到的结果作为地址去存放�
   
   
     <span hidden>
-      <meta itemprop="image" content="https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png">
+      <meta itemprop="image" content="/assets/volantis-static/media/org.volantis/blog/favicon/android-chrome-192x192.png">
     </span>
   
   
@@ -2929,7 +2932,7 @@ Hash冲突：根据key即经过一个函数得到的结果作为地址去存放�
   
   
     <span hidden>
-      <meta itemprop="image" content="https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png">
+      <meta itemprop="image" content="/assets/volantis-static/media/org.volantis/blog/favicon/android-chrome-192x192.png">
     </span>
   
   
@@ -2992,7 +2995,7 @@ Hash冲突：根据key即经过一个函数得到的结果作为地址去存放�
   
   
     <span hidden>
-      <meta itemprop="image" content="https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png">
+      <meta itemprop="image" content="/assets/volantis-static/media/org.volantis/blog/favicon/android-chrome-192x192.png">
     </span>
   
   
@@ -3063,7 +3066,7 @@ UsernamePasswordAu...
   
   
     <span hidden>
-      <meta itemprop="image" content="https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png">
+      <meta itemprop="image" content="/assets/volantis-static/media/org.volantis/blog/favicon/android-chrome-192x192.png">
     </span>
   
   
@@ -3126,7 +3129,7 @@ UsernamePasswordAu...
   
   
     <span hidden>
-      <meta itemprop="image" content="https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png">
+      <meta itemprop="image" content="/assets/volantis-static/media/org.volantis/blog/favicon/android-chrome-192x192.png">
     </span>
   
   
@@ -3785,7 +3788,7 @@ window.matchMedia('(prefers-color-scheme: light)').addListener(darkModelListener
 	hoverDelay: 0
   };
 </script>
-<script defer src="https://unpkg.com/volantis-static@0.0.1660614606622/libs/flying-pages/flying-pages.min.js"></script>
+<script defer src="/assets/volantis-static/libs/flying-pages/flying-pages.min.js"></script>
 
 
 
@@ -4006,8 +4009,8 @@ window.matchMedia('(prefers-color-scheme: light)').addListener(darkModelListener
   <script>
   function load_swiper() {
     if (!document.querySelectorAll(".swiper-container")[0]) return;
-    volantis.css("https://cdn.bootcdn.net/ajax/libs/Swiper/11.0.3/swiper-bundle.min.css");
-    volantis.js("https://cdn.bootcdn.net/ajax/libs/Swiper/11.0.3/swiper-bundle.min.js").then(() => {
+    volantis.css("/assets/cdnjs/Swiper/11.0.3/swiper-bundle.min.css");
+    volantis.js("/assets/cdnjs/Swiper/11.0.3/swiper-bundle.min.js").then(() => {
       p_swiper();
     });
   }
@@ -4036,8 +4039,8 @@ window.matchMedia('(prefers-color-scheme: light)').addListener(darkModelListener
 
 
   <script>
-  volantis.css("https://cdn.bootcdn.net/ajax/libs/pace/1.2.4/themes/blue/pace-theme-minimal.min.css");
-  volantis.js("https://cdn.bootcdn.net/ajax/libs/pace/1.2.4/pace.min.js").then(() => {
+  volantis.css("/assets/cdnjs/pace/1.2.4/themes/blue/pace-theme-minimal.min.css");
+  volantis.js("/assets/cdnjs/pace/1.2.4/pace.min.js").then(() => {
     Pace.options.restartOnPushState = false;
     // 阅读进度
     volantis.scroll.push(() => {
@@ -4186,7 +4189,7 @@ window.matchMedia('(prefers-color-scheme: light)').addListener(darkModelListener
 </script>
 
 
-  <script type="application/ld+json">[{"@context":"http://schema.org","@type":"Organization","name":"myblog","url":"https://ChenRong-HN.github.io/","logo":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},{"@context":"http://schema.org","@type":"Person","name":"ChenRong","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://ChenRong-HN.github.io/","sameAs":["https://github.com/volantis-x"],"description":"test description"},{"@context":"http://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"https://ChenRong-HN.github.io/","name":"myblog"}}]},{"@context":"http://schema.org","@type":"WebSite","name":"myblog","url":"https://ChenRong-HN.github.io/","keywords":null,"description":"test description","author":{"@type":"Person","name":"ChenRong","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://ChenRong-HN.github.io/","description":"test description"},"publisher":{"@type":"Organization","name":"myblog","url":"https://ChenRong-HN.github.io/","logo":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},"potentialAction":{"@type":"SearchAction","name":"Site Search","target":{"@type":"EntryPoint","urlTemplate":"https://ChenRong-HN.github.io?s={search_term_string}"},"query-input":"required name=search_term_string"}},{"@context":"http://schema.org","@type":"BlogPosting","description":"test description","inLanguage":"zh-CN","mainEntityOfPage":{"@type":"WebPage"},"author":{"@type":"Person","name":"ChenRong","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://ChenRong-HN.github.io/"},"publisher":{"@type":"Organization","name":"myblog","logo":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},"wordCount":0,"image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}}]</script>
+  <script type="application/ld+json">[{"@context":"http://schema.org","@type":"Organization","name":"myblog","url":"https://ChenRong-HN.github.io/","logo":{"@type":"ImageObject","url":"/assets/volantis-static/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},{"@context":"http://schema.org","@type":"Person","name":"ChenRong","image":{"@type":"ImageObject","url":"/assets/volantis-static/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://ChenRong-HN.github.io/","sameAs":["https://github.com/volantis-x"],"description":"test description"},{"@context":"http://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"https://ChenRong-HN.github.io/","name":"myblog"}}]},{"@context":"http://schema.org","@type":"WebSite","name":"myblog","url":"https://ChenRong-HN.github.io/","keywords":null,"description":"test description","author":{"@type":"Person","name":"ChenRong","image":{"@type":"ImageObject","url":"/assets/volantis-static/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://ChenRong-HN.github.io/","description":"test description"},"publisher":{"@type":"Organization","name":"myblog","url":"https://ChenRong-HN.github.io/","logo":{"@type":"ImageObject","url":"/assets/volantis-static/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},"potentialAction":{"@type":"SearchAction","name":"Site Search","target":{"@type":"EntryPoint","urlTemplate":"https://ChenRong-HN.github.io?s={search_term_string}"},"query-input":"required name=search_term_string"}},{"@context":"http://schema.org","@type":"BlogPosting","description":"test description","inLanguage":"zh-CN","mainEntityOfPage":{"@type":"WebPage"},"author":{"@type":"Person","name":"ChenRong","image":{"@type":"ImageObject","url":"/assets/volantis-static/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://ChenRong-HN.github.io/"},"publisher":{"@type":"Organization","name":"myblog","logo":{"@type":"ImageObject","url":"/assets/volantis-static/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},"wordCount":0,"image":{"@type":"ImageObject","url":"/assets/volantis-static/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}}]</script>
 
 
 
