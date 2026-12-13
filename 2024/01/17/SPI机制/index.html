@@ -15,6 +15,8 @@
       <link rel="preconnect" href="https://gcore.jsdelivr.net" crossorigin>
       <link rel='dns-prefetch' href='https://sdk.jinrishici.com'>
       <link rel="preconnect" href="https://sdk.jinrishici.com" crossorigin>
+      <link rel='dns-prefetch' href='https://abacus.jasoncameron.dev'>
+      <link rel="preconnect" href="https://abacus.jasoncameron.dev" crossorigin>
   <meta name="renderer" content="webkit">
   <meta name="force-rendering" content="webkit">
   <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
@@ -2162,7 +2164,7 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
     root: '/',
     debug: "env",
     default: {"avatar":"/assets/volantis-static/media/placeholder/avatar/round/3442075.svg","link":"/assets/volantis-static/media/placeholder/link/8f277b4ee0ecd.svg","cover":"/assets/volantis-static/media/placeholder/cover/76b86c0226ffd.svg","image":"/assets/volantis-static/media/placeholder/image/2659360.svg"},
-    lastupdate: new Date(1797146478114),
+    lastupdate: new Date(1797161913686),
     cdn: {
       izitoast_css: '/assets/cdnjs/izitoast/1.4.0/css/iziToast.min.css',
       izitoast_js: '/assets/cdnjs/izitoast/1.4.0/js/iziToast.min.js',
@@ -2214,6 +2216,11 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
 </script>
   <!-- import head_end begin -->
       <link rel="stylesheet" href="/css/custom.css">
+      <link rel="icon" type="image/svg+xml" href="/images/icon.svg">
+      <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+      <link rel="apple-touch-icon" href="/assets/volantis-static/media/org.volantis/blog/favicon/apple-touch-icon.png">
+      <link rel="manifest" href="/manifest.json">
+      <meta name="theme-color" content="#3dd9b6">
   <!-- import head_end end -->
   <!-- Custom Files headEnd begin-->
   
@@ -2316,6 +2323,23 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
                     active-action="action-archives"
                   >
                   <i class='fa-solid fa-archive fa-fw'></i>归档
+                </a>
+                
+              </li>
+            
+          
+          
+            
+            
+              <li>
+                <a class="menuitem flat-box faa-parent animated-hover"
+                href="/projects/" title="项目"
+                  
+                  
+                  
+                    active-action="action-projects"
+                  >
+                  <i class='fa-solid fa-code fa-fw'></i>项目
                 </a>
                 
               </li>
@@ -2447,6 +2471,23 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
                     active-action="action-archives"
                   >
                   <i class='fa-solid fa-archive fa-fw'></i>归档
+                </a>
+                
+              </li>
+            
+          
+            
+              
+            
+              <li>
+                <a class="menuitem flat-box faa-parent animated-hover"
+                href="/projects/" title="项目"
+                  
+                  
+                  
+                    active-action="action-projects"
+                  >
+                  <i class='fa-solid fa-code fa-fw'></i>项目
                 </a>
                 
               </li>
@@ -2589,6 +2630,38 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
             
 
 
+<div class="new-meta-item browse">
+  <a class='notlink'>
+    <p>
+      <i class="fa-solid fa-eye fa-fw" aria-hidden="true"></i>
+      
+      <span id="busuanzi_value_page_pv">
+        <i class="fa-solid fa-loader fa-spin fa-fw" aria-hidden="true"></i>
+      </span>
+        
+      <span>次浏览</span>
+    </p>
+  </a>
+</div>
+
+
+          
+        
+          
+            
+  <div class="new-meta-item wordcount">
+    <a class='notlink'>
+      <i class="fa-solid fa-keyboard fa-fw" aria-hidden="true"></i>
+      <p>字数：835 字</p>
+    </a>
+  </div>
+  <div class="new-meta-item readtime">
+    <a class='notlink'>
+      <i class="fa-solid fa-hourglass-half fa-fw" aria-hidden="true"></i>
+      <p>时长：3 分钟</p>
+    </a>
+  </div>
+
 
           
         
@@ -2606,7 +2679,7 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
 <p>工作原理：就是ClassPath路径下的META-INF&#x2F;services文件夹中，以接口的全限定名来命名文件名，文件里面写该接口的实现。然后在资源加载的方式，读取文件的内容（接口实现的全限定名），然后再去加载类</p>
 <p>spi可以很灵活的让接口实现分离，让api提供者只提供接口，让第三者来实现</p>
 <p>SPI机制图如下：</p>
-<p><img src="b9a8c10eb304b7ea80f005eba6492199.jpeg" alt="img"></p>
+<p><img decoding="async" loading="eager" src="b9a8c10eb304b7ea80f005eba6492199.jpeg" alt="SPI机制"></p>
 <p>优点：</p>
 <ul>
 <li>使用Java SPI机制的优势是实现解耦，使得第三方服务模块的装配控制的逻辑与调用者的业务代码分离，而不是耦合在一起。应用程序可以根据实际业务情况启用框架扩展或替换框架组件。</li>
@@ -2636,9 +2709,9 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">package</span> com.yc.spi.impl;</span><br><span class="line"><span class="keyword">import</span> com.yc.spi.HelloSPI;</span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Hello2</span> <span class="keyword">implements</span> <span class="title class_">HelloSPI</span> &#123;</span><br><span class="line">    <span class="meta">@Override</span></span><br><span class="line">    <span class="keyword">public</span> <span class="type">void</span> <span class="title function_">sayHello</span><span class="params">()</span> &#123;</span><br><span class="line">        System.out.println(<span class="string">&quot;test2&quot;</span>);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
 <p>因为在源码中明确指出了前缀<code>META-INF/services/</code>，所以我们需要先手工创建这个目录</p>
-<p><img src="image-20231216230620134.png" alt="img"></p>
+<p><img decoding="async" loading="lazy" src="image-20231216230620134.png" alt="SPI机制"></p>
 <p>然后在META-INF&#x2F;services&#x2F;目录下创建一个名称为“com.yc.spi.HelloSPI”的文件，这个文件中的内容就是这个接口的具体实现类。</p>
-<p><img src="image-20231216205422567.png" alt="img"></p>
+<p><img decoding="async" loading="lazy" src="image-20231216205422567.png" alt="SPI机制"></p>
 <p>文件中的内容如下：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">com.yc.spi.impl.Hello1</span><br><span class="line">com.yc.spi.impl.Hello2</span><br></pre></td></tr></table></figure>
 </li>
@@ -2646,7 +2719,7 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">package</span> com.yc.test;</span><br><span class="line"><span class="keyword">import</span> com.yc.spi.HelloSPI;</span><br><span class="line"><span class="keyword">import</span> java.util.ServiceLoader;</span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">SPIDemo</span> &#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="type">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> &#123;</span><br><span class="line">        <span class="type">ServiceLoader</span>&lt;HelloSPI&gt; <span class="variable">serviceLoader</span> <span class="operator">=</span> ServiceLoader.load(HelloSPI.class);</span><br><span class="line">        <span class="comment">// 执行不同厂商的业务实现，具体根据业务需求配置</span></span><br><span class="line">        <span class="keyword">for</span> (HelloSPI helloSPI : serviceLoader) &#123;</span><br><span class="line">            helloSPI.sayHello();</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
 <p>输出结果如下：</p>
-<p><img src="image-20231216205850290.png" alt="img"></p>
+<p><img decoding="async" loading="lazy" src="image-20231216205850290.png" alt="SPI机制"></p>
 </li>
 </ol>
 
@@ -2659,7 +2732,32 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
       
        <!-- 相关文章 -->
       
+        
+  <div class="related_posts">
+    <section class='header'>
+      <i class="fa-solid fa-bookmark fa-fw" aria-hidden="true"></i><span>相关文章</span>
+    </section>
+    <section class='body'>
+      <div class="vlts-rps"><a class="item" href="/2024/11/18/散列冲突（Hash冲突）/" title="散列冲突（Hash冲突）" rel="bookmark "><span class="title">散列冲突（Hash冲突）</span></a></div></section></div>
+      
       <!-- 版权声明组件 -->
+      
+        
+          <div class='copyright'>
+            <blockquote>
+              
+                
+                  <p>博客内容遵循 署名-非商业性使用-相同方式共享 4.0 国际 (CC BY-NC-SA 4.0) 协议</p>
+
+                
+              
+                
+                  <p>本文永久链接是：<a href="https://chenrong-hn.github.io/2024/01/17/SPI机制/">https://chenrong-hn.github.io/2024/01/17/SPI机制/</a></p>
+                
+              
+            </blockquote>
+          </div>
+        
       
       <!-- 打赏组件 -->
       
@@ -2765,13 +2863,9 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
         </a>
       
       
-        <a class='next' href='/2024/01/17/SpringSecurity%E4%B9%8BForm%E8%AE%A4%E8%AF%81/'>
-          <p class='title'>Spring Security 之Form认证<i class="fa-solid fa-chevron-right" aria-hidden="true"></i></p>
-          <p class='content'>Spring Security 之 Form 认证spring security基于form认证与传统的区别：
-
-formLogin 登录认证不写Controller方法
-
-传统登录认证： 请求...</p>
+        <a class='next' href='/2024/01/17/SpringSecurity%E4%B9%8BHttp%E8%AE%A4%E8%AF%81/'>
+          <p class='title'>SpringSecurity之Http认证<i class="fa-solid fa-chevron-right" aria-hidden="true"></i></p>
+          <p class='content'>Spring Security 之 Http 认证spring security简介：​ Spring Security是一个Java框架，用于保护应用程序的安全性。它提供了一套全面的安全解决方...</p>
         </a>
       
     </div>
@@ -2921,7 +3015,10 @@ formLogin 登录认证不写Controller方法
       
         本站使用
         <a href="https://github.com/volantis-x/hexo-theme-volantis/#6.0.0-alpha.1" target="_blank" class="codename">Volantis</a>
-        作为主题
+        作为主题，总访问量为
+          <span id="busuanzi_value_site_pv"><i class="fa-solid fa-loader fa-spin fa-fw" aria-hidden="true"></i></span>
+          次
+        
       
     
       
@@ -3136,6 +3233,28 @@ window.matchMedia('(prefers-color-scheme: light)').addListener(darkModelListener
 
 
 
+   <script type="text/javascript">
+  function p_scrollrebeal() {
+    ScrollReveal().reveal("#l_main .reveal", {
+      distance: "24px",
+      duration: "700",
+      interval: "16",
+      scale: "1",
+      easing: "ease-out",
+    });
+  }
+  function init_scrollrebeal() {
+    if (typeof ScrollReveal == "undefined") {
+      volantis.requestAnimationFrame(init_scrollrebeal);
+    } else {
+      p_scrollrebeal();
+    }
+  }
+  volantis.js("/assets/cdnjs/scrollReveal.js/4.0.9/scrollreveal.min.js");
+  document.addEventListener("DOMContentLoaded", init_scrollrebeal)
+</script>
+
+
 
 
   <script>
@@ -3267,6 +3386,8 @@ window.matchMedia('(prefers-color-scheme: light)').addListener(darkModelListener
 
 
 
+  <script defer src="/assets/busuanzi/bsz.js"></script>
+
 
 <!-- optional -->
 
@@ -3348,52 +3469,7 @@ window.matchMedia('(prefers-color-scheme: light)').addListener(darkModelListener
 
 
 
-  <script>
-  function load_swiper() {
-    if (!document.querySelectorAll(".swiper-container")[0]) return;
-    volantis.css("/assets/cdnjs/Swiper/11.0.3/swiper-bundle.min.css");
-    volantis.js("/assets/cdnjs/Swiper/11.0.3/swiper-bundle.min.js").then(() => {
-      p_swiper();
-    });
-  }
 
-  load_swiper();
-
-  function p_swiper() {
-    volantis.swiper = new Swiper('.swiper-container', {
-      slidesPerView: 'auto',
-      spaceBetween: 8,
-      centeredSlides: true,
-      loop: true,
-      pagination: {
-        el: '.swiper-pagination',
-        clickable: true,
-      },
-      navigation: {
-        nextEl: '.swiper-button-next',
-        prevEl: '.swiper-button-prev',
-      },
-    });
-  }
-
-</script>
-
-
-
-  <script>
-  volantis.css("/assets/cdnjs/pace/1.2.4/themes/blue/pace-theme-minimal.min.css");
-  volantis.js("/assets/cdnjs/pace/1.2.4/pace.min.js").then(() => {
-    Pace.options.restartOnPushState = false;
-    // 阅读进度
-    volantis.scroll.push(() => {
-      Pace.stop();
-      Pace.trigger('start');
-      Pace.bar.update(volantis.scroll.progress() * 100);
-      document.body.className = document.body.className.replaceAll("pace-running ","");
-    },"阅读进度")
-    // todo：配置项开关, 哪些页面添加阅读进度
-  })
-</script>
 
 
 
@@ -3538,6 +3614,7 @@ window.matchMedia('(prefers-color-scheme: light)').addListener(darkModelListener
 
     </div>
     <!-- import body_end begin-->
+        <script src="/js/custom.js"></script>
     <!-- import body_end end-->
     <!-- Custom Files bodyEnd begin-->
     

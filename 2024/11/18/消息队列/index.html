@@ -15,6 +15,8 @@
       <link rel="preconnect" href="https://gcore.jsdelivr.net" crossorigin>
       <link rel='dns-prefetch' href='https://sdk.jinrishici.com'>
       <link rel="preconnect" href="https://sdk.jinrishici.com" crossorigin>
+      <link rel='dns-prefetch' href='https://abacus.jasoncameron.dev'>
+      <link rel="preconnect" href="https://abacus.jasoncameron.dev" crossorigin>
   <meta name="renderer" content="webkit">
   <meta name="force-rendering" content="webkit">
   <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
@@ -2162,7 +2164,7 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
     root: '/',
     debug: "env",
     default: {"avatar":"/assets/volantis-static/media/placeholder/avatar/round/3442075.svg","link":"/assets/volantis-static/media/placeholder/link/8f277b4ee0ecd.svg","cover":"/assets/volantis-static/media/placeholder/cover/76b86c0226ffd.svg","image":"/assets/volantis-static/media/placeholder/image/2659360.svg"},
-    lastupdate: new Date(1797146478114),
+    lastupdate: new Date(1797161913686),
     cdn: {
       izitoast_css: '/assets/cdnjs/izitoast/1.4.0/css/iziToast.min.css',
       izitoast_js: '/assets/cdnjs/izitoast/1.4.0/js/iziToast.min.js',
@@ -2214,6 +2216,11 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
 </script>
   <!-- import head_end begin -->
       <link rel="stylesheet" href="/css/custom.css">
+      <link rel="icon" type="image/svg+xml" href="/images/icon.svg">
+      <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+      <link rel="apple-touch-icon" href="/assets/volantis-static/media/org.volantis/blog/favicon/apple-touch-icon.png">
+      <link rel="manifest" href="/manifest.json">
+      <meta name="theme-color" content="#3dd9b6">
   <!-- import head_end end -->
   <!-- Custom Files headEnd begin-->
   
@@ -2316,6 +2323,23 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
                     active-action="action-archives"
                   >
                   <i class='fa-solid fa-archive fa-fw'></i>归档
+                </a>
+                
+              </li>
+            
+          
+          
+            
+            
+              <li>
+                <a class="menuitem flat-box faa-parent animated-hover"
+                href="/projects/" title="项目"
+                  
+                  
+                  
+                    active-action="action-projects"
+                  >
+                  <i class='fa-solid fa-code fa-fw'></i>项目
                 </a>
                 
               </li>
@@ -2447,6 +2471,23 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
                     active-action="action-archives"
                   >
                   <i class='fa-solid fa-archive fa-fw'></i>归档
+                </a>
+                
+              </li>
+            
+          
+            
+              
+            
+              <li>
+                <a class="menuitem flat-box faa-parent animated-hover"
+                href="/projects/" title="项目"
+                  
+                  
+                  
+                    active-action="action-projects"
+                  >
+                  <i class='fa-solid fa-code fa-fw'></i>项目
                 </a>
                 
               </li>
@@ -2589,6 +2630,38 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
             
 
 
+<div class="new-meta-item browse">
+  <a class='notlink'>
+    <p>
+      <i class="fa-solid fa-eye fa-fw" aria-hidden="true"></i>
+      
+      <span id="busuanzi_value_page_pv">
+        <i class="fa-solid fa-loader fa-spin fa-fw" aria-hidden="true"></i>
+      </span>
+        
+      <span>次浏览</span>
+    </p>
+  </a>
+</div>
+
+
+          
+        
+          
+            
+  <div class="new-meta-item wordcount">
+    <a class='notlink'>
+      <i class="fa-solid fa-keyboard fa-fw" aria-hidden="true"></i>
+      <p>字数：2.2k 字</p>
+    </a>
+  </div>
+  <div class="new-meta-item readtime">
+    <a class='notlink'>
+      <i class="fa-solid fa-hourglass-half fa-fw" aria-hidden="true"></i>
+      <p>时长：8 分钟</p>
+    </a>
+  </div>
+
 
           
         
@@ -2604,13 +2677,13 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
   <div id="post-body" itemprop="articleBody">
     <h3 id="消息队列"><a href="#消息队列" class="headerlink" title="消息队列"></a>消息队列</h3><h4 id="定义"><a href="#定义" class="headerlink" title="定义"></a>定义</h4><p>消息是指两个应用之间传递的数据。数据的类型有很多种形式，可能只包含文本字符串，也可能包含嵌入对象。</p>
 <p><strong>“消息队列”是在消息传输过程中保存消息的容器。<strong>在消息队列中，通常有</strong>生产者和消费者</strong>两个角色。生产者只负责发送数据到消息队列，谁从消息队列中取出数据处理，他不管。消费者只负责从消息队列中取出数据处理，他不管这是谁发送的数据</p>
-<p><img src="https://pic3.zhimg.com/80/v2-0c7866318c338e4062c914380c053d0a_720w.webp" alt="img"></p>
+<p><img decoding="async" loading="eager" src="https://pic3.zhimg.com/80/v2-0c7866318c338e4062c914380c053d0a_720w.webp" alt="消息队列"></p>
 <h4 id="作用"><a href="#作用" class="headerlink" title="作用"></a>作用</h4><p><strong>解耦</strong>。如图所示假设有系统B、C、D都需要系统A的数据，于是系统A调用三个方法发送数据到B、C、D。这时、系统D不需要了，那就需要在系统A把相关的代码删掉。假设这是有个新的系统E需要数据需要数据，这时系统A又要增加调用系统E的代码。为了降低这种强耦合，就可以使用MQ，<strong>系统A只需要把数据发送到MQ，其他系统如果需要数据，则从MQ中获取即可</strong></p>
-<p><img src="https://pic3.zhimg.com/80/v2-934b2a8e54869ba0631b84354ad6811e_720w.webp" alt="img"></p>
+<p><img decoding="async" loading="lazy" src="https://pic3.zhimg.com/80/v2-934b2a8e54869ba0631b84354ad6811e_720w.webp" alt="消息队列"></p>
 <p><strong>异步</strong>。如图所示，一个客户端请求发送过来，系统A会调用系统B、C、D三个系统，同步请求的话，响应时间就是系统A、B、C、D的总和，也就是800ms。如果使用MQ，系统A发送数据到MQ，然后就可以返回响应给客户端，不需要再等待系统B、C、D的响应，可以大大地提高性能。对于一些非必要地业务，比如发送短信，发送邮件等等，就可以采用MQ</p>
-<p><img src="https://pic3.zhimg.com/80/v2-2b46fb6a7907ac6c717333a89c38c75a_720w.webp" alt="img"></p>
+<p><img decoding="async" loading="lazy" src="https://pic3.zhimg.com/80/v2-2b46fb6a7907ac6c717333a89c38c75a_720w.webp" alt="消息队列"></p>
 <p><strong>削峰</strong>。如图所示，这其实是MQ一个很重要的应用。假设系统A再某一段时间请求数暴增，有5000个请求发送过来，系统A这时就会发送5000条SQL进入MySQL进行执行，MYSQL对于如此庞大的请求当然处理不过来，MySQL就会崩溃，导致系统瘫痪。<strong>如果使用MQ，系统A不再是直接发送SQL到数据库，而是把数据发送到MQ，MQ短时间积压数据是可以接受的，然后由消费者每次拉取2000条进行处理，防止在请求峰值时期大量的请求直接发送到MySQL导致系统崩溃</strong></p>
-<p><img src="https://pic3.zhimg.com/80/v2-2ef0c7ab2c8e1e742b5a18cbabed36fa_720w.webp" alt="img"></p>
+<p><img decoding="async" loading="lazy" src="https://pic3.zhimg.com/80/v2-2ef0c7ab2c8e1e742b5a18cbabed36fa_720w.webp" alt="消息队列"></p>
 <h4 id="特点"><a href="#特点" class="headerlink" title="特点"></a>特点</h4><ul>
 <li>可靠性：通过支持消息持久化，支持事务，支持消费和传输的ack等来确保可靠性</li>
 <li>路由机制：支持主流的订阅者模式，如广播。订阅，headers匹配等</li>
@@ -2637,11 +2710,11 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
 <p>注：vhost 可以理解为虚拟 broker，即 mini-RabbitMQ server，其内部均含有独立的 queue、bind、exchange 等，最重要的是拥有独立的权限系统，可以做到 vhost 范围内的用户控制。当然，从 RabbitMQ 全局角度，<strong>vhost 可以作为不同权限隔离的手段</strong></p>
 </blockquote>
 <p>可以按照如下步骤创建vhost</p>
-<p><img src="https://pic1.zhimg.com/80/v2-64ad3dd69890964dab491736f8a91f14_720w.webp"></p>
+<p><img alt="消息队列 配图 5" decoding="async" loading="lazy" src="https://pic1.zhimg.com/80/v2-64ad3dd69890964dab491736f8a91f14_720w.webp"></p>
 <p>然后创建用户（管理员）</p>
-<p><img src="https://pic1.zhimg.com/80/v2-6feda7adcb1c4841483f1aa258b588bc_720w.webp" alt="img"></p>
+<p><img decoding="async" loading="lazy" src="https://pic1.zhimg.com/80/v2-6feda7adcb1c4841483f1aa258b588bc_720w.webp" alt="消息队列"></p>
 <p>然后我们需要为用户分配权限，指定使用刚刚创建的vhost</p>
-<p><img src="https://pic4.zhimg.com/80/v2-f2f08ac0a92fe74e95c742bae2ee96ab_720w.webp" alt="img"></p>
+<p><img decoding="async" loading="lazy" src="https://pic4.zhimg.com/80/v2-f2f08ac0a92fe74e95c742bae2ee96ab_720w.webp" alt="消息队列"></p>
 </li>
 <li><p>代码</p>
 <p>创建<strong>直连交换机</strong>配置类</p>
@@ -2655,7 +2728,7 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
 
 <p>启动项目，调用接口：localhost:8021.sendDire…</p>
 <p>查看RabbitMQ管理页面查看是否推送成功</p>
-<p><img src="https://pic3.zhimg.com/80/v2-629085a24b14f6b3cffc7ff2b1976ee2_720w.webp" alt="img"></p>
+<p><img decoding="async" loading="lazy" src="https://pic3.zhimg.com/80/v2-629085a24b14f6b3cffc7ff2b1976ee2_720w.webp" alt="消息队列"></p>
 </li>
 </ul>
 </li>
@@ -2714,7 +2787,32 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
       
        <!-- 相关文章 -->
       
+        
+  <div class="related_posts">
+    <section class='header'>
+      <i class="fa-solid fa-bookmark fa-fw" aria-hidden="true"></i><span>相关文章</span>
+    </section>
+    <section class='body'>
+      <div class="vlts-rps"><a class="item" href="/2023/11/25/Nacos完成服务注册与发现/" title="Nacos完成服务注册与发现" rel="bookmark "><span class="title">Nacos完成服务注册与发现</span></a></div></section></div>
+      
       <!-- 版权声明组件 -->
+      
+        
+          <div class='copyright'>
+            <blockquote>
+              
+                
+                  <p>博客内容遵循 署名-非商业性使用-相同方式共享 4.0 国际 (CC BY-NC-SA 4.0) 协议</p>
+
+                
+              
+                
+                  <p>本文永久链接是：<a href="https://chenrong-hn.github.io/2024/11/18/消息队列/">https://chenrong-hn.github.io/2024/11/18/消息队列/</a></p>
+                
+              
+            </blockquote>
+          </div>
+        
       
       <!-- 打赏组件 -->
       
@@ -2814,13 +2912,10 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
   
     <div class="prev-next">
       
-        <a class='prev' href='/2024/11/18/%E5%B8%B8%E8%A7%81%E7%9A%844%E7%A7%8D%E9%99%90%E6%B5%81%E7%AE%97%E6%B3%95/'>
-          <p class='title'><i class="fa-solid fa-chevron-left" aria-hidden="true"></i>常见的4种限流算法</p>
-          <p class='content'>常见的4种限流算法计数器限流（固定窗口）原理：
-
-时间线划分为多个独立且固定大小的窗口
-落在每一个时间窗口内的请求就将计数器加1
-如果计数器超过限流阈值，则后续落在该窗口的请求都会被拒绝，但时间...</p>
+        <a class='prev' href='/2024/11/18/%E5%8F%8C%E4%BA%B2%E5%A7%94%E6%B4%BE%E6%9C%BA%E5%88%B6/'>
+          <p class='title'><i class="fa-solid fa-chevron-left" aria-hidden="true"></i>双亲委派机制</p>
+          <p class='content'>双亲委派机制双亲委派机制与**ClassLoader（类加载器）**相联系。
+java时运行在java的虚拟机（JVM）中的，但是他是如何运行在JVM中的呢？我们在IDE中编写的Java源代码被...</p>
         </a>
       
       
@@ -2979,7 +3074,10 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
       
         本站使用
         <a href="https://github.com/volantis-x/hexo-theme-volantis/#6.0.0-alpha.1" target="_blank" class="codename">Volantis</a>
-        作为主题
+        作为主题，总访问量为
+          <span id="busuanzi_value_site_pv"><i class="fa-solid fa-loader fa-spin fa-fw" aria-hidden="true"></i></span>
+          次
+        
       
     
       
@@ -3194,6 +3292,28 @@ window.matchMedia('(prefers-color-scheme: light)').addListener(darkModelListener
 
 
 
+   <script type="text/javascript">
+  function p_scrollrebeal() {
+    ScrollReveal().reveal("#l_main .reveal", {
+      distance: "24px",
+      duration: "700",
+      interval: "16",
+      scale: "1",
+      easing: "ease-out",
+    });
+  }
+  function init_scrollrebeal() {
+    if (typeof ScrollReveal == "undefined") {
+      volantis.requestAnimationFrame(init_scrollrebeal);
+    } else {
+      p_scrollrebeal();
+    }
+  }
+  volantis.js("/assets/cdnjs/scrollReveal.js/4.0.9/scrollreveal.min.js");
+  document.addEventListener("DOMContentLoaded", init_scrollrebeal)
+</script>
+
+
 
 
   <script>
@@ -3325,6 +3445,8 @@ window.matchMedia('(prefers-color-scheme: light)').addListener(darkModelListener
 
 
 
+  <script defer src="/assets/busuanzi/bsz.js"></script>
+
 
 <!-- optional -->
 
@@ -3406,52 +3528,7 @@ window.matchMedia('(prefers-color-scheme: light)').addListener(darkModelListener
 
 
 
-  <script>
-  function load_swiper() {
-    if (!document.querySelectorAll(".swiper-container")[0]) return;
-    volantis.css("/assets/cdnjs/Swiper/11.0.3/swiper-bundle.min.css");
-    volantis.js("/assets/cdnjs/Swiper/11.0.3/swiper-bundle.min.js").then(() => {
-      p_swiper();
-    });
-  }
 
-  load_swiper();
-
-  function p_swiper() {
-    volantis.swiper = new Swiper('.swiper-container', {
-      slidesPerView: 'auto',
-      spaceBetween: 8,
-      centeredSlides: true,
-      loop: true,
-      pagination: {
-        el: '.swiper-pagination',
-        clickable: true,
-      },
-      navigation: {
-        nextEl: '.swiper-button-next',
-        prevEl: '.swiper-button-prev',
-      },
-    });
-  }
-
-</script>
-
-
-
-  <script>
-  volantis.css("/assets/cdnjs/pace/1.2.4/themes/blue/pace-theme-minimal.min.css");
-  volantis.js("/assets/cdnjs/pace/1.2.4/pace.min.js").then(() => {
-    Pace.options.restartOnPushState = false;
-    // 阅读进度
-    volantis.scroll.push(() => {
-      Pace.stop();
-      Pace.trigger('start');
-      Pace.bar.update(volantis.scroll.progress() * 100);
-      document.body.className = document.body.className.replaceAll("pace-running ","");
-    },"阅读进度")
-    // todo：配置项开关, 哪些页面添加阅读进度
-  })
-</script>
 
 
 
@@ -3596,6 +3673,7 @@ window.matchMedia('(prefers-color-scheme: light)').addListener(darkModelListener
 
     </div>
     <!-- import body_end begin-->
+        <script src="/js/custom.js"></script>
     <!-- import body_end end-->
     <!-- Custom Files bodyEnd begin-->
     

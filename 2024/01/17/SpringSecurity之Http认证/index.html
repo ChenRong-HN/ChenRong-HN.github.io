@@ -15,6 +15,8 @@
       <link rel="preconnect" href="https://gcore.jsdelivr.net" crossorigin>
       <link rel='dns-prefetch' href='https://sdk.jinrishici.com'>
       <link rel="preconnect" href="https://sdk.jinrishici.com" crossorigin>
+      <link rel='dns-prefetch' href='https://abacus.jasoncameron.dev'>
+      <link rel="preconnect" href="https://abacus.jasoncameron.dev" crossorigin>
   <meta name="renderer" content="webkit">
   <meta name="force-rendering" content="webkit">
   <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
@@ -2162,7 +2164,7 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
     root: '/',
     debug: "env",
     default: {"avatar":"/assets/volantis-static/media/placeholder/avatar/round/3442075.svg","link":"/assets/volantis-static/media/placeholder/link/8f277b4ee0ecd.svg","cover":"/assets/volantis-static/media/placeholder/cover/76b86c0226ffd.svg","image":"/assets/volantis-static/media/placeholder/image/2659360.svg"},
-    lastupdate: new Date(1797146478114),
+    lastupdate: new Date(1797161913686),
     cdn: {
       izitoast_css: '/assets/cdnjs/izitoast/1.4.0/css/iziToast.min.css',
       izitoast_js: '/assets/cdnjs/izitoast/1.4.0/js/iziToast.min.js',
@@ -2214,6 +2216,11 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
 </script>
   <!-- import head_end begin -->
       <link rel="stylesheet" href="/css/custom.css">
+      <link rel="icon" type="image/svg+xml" href="/images/icon.svg">
+      <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+      <link rel="apple-touch-icon" href="/assets/volantis-static/media/org.volantis/blog/favicon/apple-touch-icon.png">
+      <link rel="manifest" href="/manifest.json">
+      <meta name="theme-color" content="#3dd9b6">
   <!-- import head_end end -->
   <!-- Custom Files headEnd begin-->
   
@@ -2316,6 +2323,23 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
                     active-action="action-archives"
                   >
                   <i class='fa-solid fa-archive fa-fw'></i>归档
+                </a>
+                
+              </li>
+            
+          
+          
+            
+            
+              <li>
+                <a class="menuitem flat-box faa-parent animated-hover"
+                href="/projects/" title="项目"
+                  
+                  
+                  
+                    active-action="action-projects"
+                  >
+                  <i class='fa-solid fa-code fa-fw'></i>项目
                 </a>
                 
               </li>
@@ -2447,6 +2471,23 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
                     active-action="action-archives"
                   >
                   <i class='fa-solid fa-archive fa-fw'></i>归档
+                </a>
+                
+              </li>
+            
+          
+            
+              
+            
+              <li>
+                <a class="menuitem flat-box faa-parent animated-hover"
+                href="/projects/" title="项目"
+                  
+                  
+                  
+                    active-action="action-projects"
+                  >
+                  <i class='fa-solid fa-code fa-fw'></i>项目
                 </a>
                 
               </li>
@@ -2589,6 +2630,38 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
             
 
 
+<div class="new-meta-item browse">
+  <a class='notlink'>
+    <p>
+      <i class="fa-solid fa-eye fa-fw" aria-hidden="true"></i>
+      
+      <span id="busuanzi_value_page_pv">
+        <i class="fa-solid fa-loader fa-spin fa-fw" aria-hidden="true"></i>
+      </span>
+        
+      <span>次浏览</span>
+    </p>
+  </a>
+</div>
+
+
+          
+        
+          
+            
+  <div class="new-meta-item wordcount">
+    <a class='notlink'>
+      <i class="fa-solid fa-keyboard fa-fw" aria-hidden="true"></i>
+      <p>字数：709 字</p>
+    </a>
+  </div>
+  <div class="new-meta-item readtime">
+    <a class='notlink'>
+      <i class="fa-solid fa-hourglass-half fa-fw" aria-hidden="true"></i>
+      <p>时长：2 分钟</p>
+    </a>
+  </div>
+
 
           
         
@@ -2604,7 +2677,7 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
   <div id="post-body" itemprop="articleBody">
     <h3 id="Spring-Security-之-Http-认证"><a href="#Spring-Security-之-Http-认证" class="headerlink" title="Spring Security 之 Http 认证"></a>Spring Security 之 Http 认证</h3><h5 id="spring-security简介："><a href="#spring-security简介：" class="headerlink" title="spring security简介："></a>spring security简介：</h5><p>​ Spring Security是一个Java框架，用于保护应用程序的安全性。它提供了一套全面的安全解决方案，包括身份验证、授权、防止攻击等功能。Spring Security基于过滤器链的概念，可以轻松地集成到任何基于Spring的应用程序中。它支持多种身份验证选项和授权策略，开发人员可以根据需要选择适合的方式。此外，Spring Security还提供了一些附加功能，如集成第三方身份验证提供商和单点登录，以及会话管理和密码编码等。总之，Spring Security是一个强大且易于使用的框架，可以帮助开发人员提高应用程序的安全性和可靠性。</p>
 <p>SpringSecurity的本质就是一个过滤器链，内部包含了提供各种功能的过滤器，基本案例中的过滤器链如下图所示：</p>
-<p><img src="072a0bb637e24b98881a4357a72b9b2f.png" alt="img"></p>
+<p><img decoding="async" loading="eager" src="072a0bb637e24b98881a4357a72b9b2f.png" alt="SpringSecurity之Http认证"></p>
 <p>UsernamePasswordAuthenticationFilter: 负责处理我们在登陆页面填写了用户名密码后的登陆请求。基本案例的认证工作主要有它负责</p>
 <p>ExceptionTranslationFilter：处理过滤器链中抛出的任何AccessDeniedException和AuthenticationException</p>
 <p>FilterSecurityInterceptor：负责权限校验的过滤器</p>
@@ -2623,16 +2696,16 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Configuration</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">SecurityConfig</span> <span class="keyword">extends</span> <span class="title class_">WebSecurityConfigurerAdapter</span> &#123;</span><br><span class="line">    <span class="meta">@Override</span></span><br><span class="line">    <span class="keyword">protected</span> <span class="type">void</span> <span class="title function_">configure</span><span class="params">(HttpSecurity http)</span> <span class="keyword">throws</span> Exception &#123;</span><br><span class="line">        http.httpBasic() <span class="comment">// 开启http安全认证</span></span><br><span class="line">                .and()</span><br><span class="line">                .authorizeRequests()</span><br><span class="line">                .anyRequest() <span class="comment">// 针对所有的请求</span></span><br><span class="line">                .authenticated(); <span class="comment">// 必须登录之后才能访问</span></span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
 <p>先运行看效果：</p>
-<p><img src="image-20231128161126521.png" alt="image-20231128161126521"></p>
+<p><img decoding="async" loading="lazy" src="image-20231128161126521.png" alt="image-20231128161126521"></p>
 </li>
 </ol>
 <p>启动项目之后，访问会被拦截，出现如图弹框。必须经过登录认证之后才能访问自定义的跳转页面（默认为index.html）</p>
 <p>默认的用户名为: user, 而密码则会随机生成输出在控制台，如图：</p>
-<p><img src="image-20231128161606787.png" alt="image-20231128161606787"></p>
+<p><img decoding="async" loading="lazy" src="image-20231128161606787.png" alt="image-20231128161606787"></p>
 <p>复制密码测试登录：</p>
-<p><img src="image-20231128161716987.png" alt="image-20231128161716987"></p>
+<p><img decoding="async" loading="lazy" src="image-20231128161716987.png" alt="image-20231128161716987"></p>
 <p>显示如下图（该图为自定义）即为成功！</p>
-<p><img src="image-20231128161831750.png" alt="image-20231128161831750"></p>
+<p><img decoding="async" loading="lazy" src="image-20231128161831750.png" alt="image-20231128161831750"></p>
 <ol start="4">
 <li><p>yaml 自定义配置</p>
 <p>正常情况下，大家肯定是希望使用自己设置的用户名和密码的。那么就可以通过yaml属性配置文件自定义，当然还可以做一些其他方面的配置。示例：</p>
@@ -2649,7 +2722,32 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
       
        <!-- 相关文章 -->
       
+        
+  <div class="related_posts">
+    <section class='header'>
+      <i class="fa-solid fa-bookmark fa-fw" aria-hidden="true"></i><span>相关文章</span>
+    </section>
+    <section class='body'>
+      <div class="vlts-rps"><a class="item" href="/2024/01/17/SpringSecurity之Form认证/" title="Spring Security 之Form认证" rel="bookmark "><span class="title">Spring Security 之Form认证</span></a><a class="item" href="/2026/09/02/MyBatis-Plus进阶：核心查询 + 映射冲突 + 层间注意事项/" title="MyBatis-Plus进阶：核心查询 + 映射冲突 + 层间注意事项" rel="bookmark "><span class="title">MyBatis-Plus进阶：核心查询 + 映射冲突 + 层间注意事项</span></a></div></section></div>
+      
       <!-- 版权声明组件 -->
+      
+        
+          <div class='copyright'>
+            <blockquote>
+              
+                
+                  <p>博客内容遵循 署名-非商业性使用-相同方式共享 4.0 国际 (CC BY-NC-SA 4.0) 协议</p>
+
+                
+              
+                
+                  <p>本文永久链接是：<a href="https://chenrong-hn.github.io/2024/01/17/SpringSecurity之Http认证/">https://chenrong-hn.github.io/2024/01/17/SpringSecurity之Http认证/</a></p>
+                
+              
+            </blockquote>
+          </div>
+        
       
       <!-- 打赏组件 -->
       
@@ -2749,23 +2847,19 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
   
     <div class="prev-next">
       
-        <a class='prev' href='/2024/01/17/SpringSecurity%E4%B9%8BForm%E8%AE%A4%E8%AF%81/'>
-          <p class='title'><i class="fa-solid fa-chevron-left" aria-hidden="true"></i>Spring Security 之Form认证</p>
+        <a class='prev' href='/2024/01/17/SPI%E6%9C%BA%E5%88%B6/'>
+          <p class='title'><i class="fa-solid fa-chevron-left" aria-hidden="true"></i>SPI机制</p>
+          <p class='content'>SPI 机制一、SPI机制是什么？SPI (Service Provider Interface)是JDK内置的一种服务提供发现机制，可以用来启用框架扩展和替换组件，主要是被框架的开发人员使用，...</p>
+        </a>
+      
+      
+        <a class='next' href='/2024/01/17/SpringSecurity%E4%B9%8BForm%E8%AE%A4%E8%AF%81/'>
+          <p class='title'>Spring Security 之Form认证<i class="fa-solid fa-chevron-right" aria-hidden="true"></i></p>
           <p class='content'>Spring Security 之 Form 认证spring security基于form认证与传统的区别：
 
 formLogin 登录认证不写Controller方法
 
 传统登录认证： 请求...</p>
-        </a>
-      
-      
-        <a class='next' href='/2024/01/17/springboot-%E5%88%A9%E7%94%A8aop-%E5%AE%8C%E6%88%90%E4%B8%9A%E5%8A%A1%E5%BC%82%E5%B8%B8%E7%BB%9F%E4%B8%80%E5%A4%84%E7%90%86/'>
-          <p class='title'>springboot 利用aop 完成业务异常统一处理<i class="fa-solid fa-chevron-right" aria-hidden="true"></i></p>
-          <p class='content'>springboot 利用aop 完成业务异常统一处理
-问题描述： 如果资源的业务处理出现异常，sentinel默认的解决方案是回送一条http 500 的信息，不友好
-
-解决方案：
-12345...</p>
         </a>
       
     </div>
@@ -2915,7 +3009,10 @@ formLogin 登录认证不写Controller方法
       
         本站使用
         <a href="https://github.com/volantis-x/hexo-theme-volantis/#6.0.0-alpha.1" target="_blank" class="codename">Volantis</a>
-        作为主题
+        作为主题，总访问量为
+          <span id="busuanzi_value_site_pv"><i class="fa-solid fa-loader fa-spin fa-fw" aria-hidden="true"></i></span>
+          次
+        
       
     
       
@@ -3130,6 +3227,28 @@ window.matchMedia('(prefers-color-scheme: light)').addListener(darkModelListener
 
 
 
+   <script type="text/javascript">
+  function p_scrollrebeal() {
+    ScrollReveal().reveal("#l_main .reveal", {
+      distance: "24px",
+      duration: "700",
+      interval: "16",
+      scale: "1",
+      easing: "ease-out",
+    });
+  }
+  function init_scrollrebeal() {
+    if (typeof ScrollReveal == "undefined") {
+      volantis.requestAnimationFrame(init_scrollrebeal);
+    } else {
+      p_scrollrebeal();
+    }
+  }
+  volantis.js("/assets/cdnjs/scrollReveal.js/4.0.9/scrollreveal.min.js");
+  document.addEventListener("DOMContentLoaded", init_scrollrebeal)
+</script>
+
+
 
 
   <script>
@@ -3261,6 +3380,8 @@ window.matchMedia('(prefers-color-scheme: light)').addListener(darkModelListener
 
 
 
+  <script defer src="/assets/busuanzi/bsz.js"></script>
+
 
 <!-- optional -->
 
@@ -3342,52 +3463,7 @@ window.matchMedia('(prefers-color-scheme: light)').addListener(darkModelListener
 
 
 
-  <script>
-  function load_swiper() {
-    if (!document.querySelectorAll(".swiper-container")[0]) return;
-    volantis.css("/assets/cdnjs/Swiper/11.0.3/swiper-bundle.min.css");
-    volantis.js("/assets/cdnjs/Swiper/11.0.3/swiper-bundle.min.js").then(() => {
-      p_swiper();
-    });
-  }
 
-  load_swiper();
-
-  function p_swiper() {
-    volantis.swiper = new Swiper('.swiper-container', {
-      slidesPerView: 'auto',
-      spaceBetween: 8,
-      centeredSlides: true,
-      loop: true,
-      pagination: {
-        el: '.swiper-pagination',
-        clickable: true,
-      },
-      navigation: {
-        nextEl: '.swiper-button-next',
-        prevEl: '.swiper-button-prev',
-      },
-    });
-  }
-
-</script>
-
-
-
-  <script>
-  volantis.css("/assets/cdnjs/pace/1.2.4/themes/blue/pace-theme-minimal.min.css");
-  volantis.js("/assets/cdnjs/pace/1.2.4/pace.min.js").then(() => {
-    Pace.options.restartOnPushState = false;
-    // 阅读进度
-    volantis.scroll.push(() => {
-      Pace.stop();
-      Pace.trigger('start');
-      Pace.bar.update(volantis.scroll.progress() * 100);
-      document.body.className = document.body.className.replaceAll("pace-running ","");
-    },"阅读进度")
-    // todo：配置项开关, 哪些页面添加阅读进度
-  })
-</script>
 
 
 
@@ -3532,6 +3608,7 @@ window.matchMedia('(prefers-color-scheme: light)').addListener(darkModelListener
 
     </div>
     <!-- import body_end begin-->
+        <script src="/js/custom.js"></script>
     <!-- import body_end end-->
     <!-- Custom Files bodyEnd begin-->
     

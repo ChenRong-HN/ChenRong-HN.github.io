@@ -15,6 +15,8 @@
       <link rel="preconnect" href="https://gcore.jsdelivr.net" crossorigin>
       <link rel='dns-prefetch' href='https://sdk.jinrishici.com'>
       <link rel="preconnect" href="https://sdk.jinrishici.com" crossorigin>
+      <link rel='dns-prefetch' href='https://abacus.jasoncameron.dev'>
+      <link rel="preconnect" href="https://abacus.jasoncameron.dev" crossorigin>
   <meta name="renderer" content="webkit">
   <meta name="force-rendering" content="webkit">
   <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
@@ -2163,7 +2165,7 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
     root: '/',
     debug: "env",
     default: {"avatar":"/assets/volantis-static/media/placeholder/avatar/round/3442075.svg","link":"/assets/volantis-static/media/placeholder/link/8f277b4ee0ecd.svg","cover":"/assets/volantis-static/media/placeholder/cover/76b86c0226ffd.svg","image":"/assets/volantis-static/media/placeholder/image/2659360.svg"},
-    lastupdate: new Date(1797146478114),
+    lastupdate: new Date(1797161913686),
     cdn: {
       izitoast_css: '/assets/cdnjs/izitoast/1.4.0/css/iziToast.min.css',
       izitoast_js: '/assets/cdnjs/izitoast/1.4.0/js/iziToast.min.js',
@@ -2215,6 +2217,11 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
 </script>
   <!-- import head_end begin -->
       <link rel="stylesheet" href="/css/custom.css">
+      <link rel="icon" type="image/svg+xml" href="/images/icon.svg">
+      <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+      <link rel="apple-touch-icon" href="/assets/volantis-static/media/org.volantis/blog/favicon/apple-touch-icon.png">
+      <link rel="manifest" href="/manifest.json">
+      <meta name="theme-color" content="#3dd9b6">
   <!-- import head_end end -->
   <!-- Custom Files headEnd begin-->
   
@@ -2317,6 +2324,23 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
                     active-action="action-archives"
                   >
                   <i class='fa-solid fa-archive fa-fw'></i>归档
+                </a>
+                
+              </li>
+            
+          
+          
+            
+            
+              <li>
+                <a class="menuitem flat-box faa-parent animated-hover"
+                href="/projects/" title="项目"
+                  
+                  
+                  
+                    active-action="action-projects"
+                  >
+                  <i class='fa-solid fa-code fa-fw'></i>项目
                 </a>
                 
               </li>
@@ -2448,6 +2472,23 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
                     active-action="action-archives"
                   >
                   <i class='fa-solid fa-archive fa-fw'></i>归档
+                </a>
+                
+              </li>
+            
+          
+            
+              
+            
+              <li>
+                <a class="menuitem flat-box faa-parent animated-hover"
+                href="/projects/" title="项目"
+                  
+                  
+                  
+                    active-action="action-projects"
+                  >
+                  <i class='fa-solid fa-code fa-fw'></i>项目
                 </a>
                 
               </li>
@@ -2590,6 +2631,38 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
             
 
 
+<div class="new-meta-item browse">
+  <a class='notlink'>
+    <p>
+      <i class="fa-solid fa-eye fa-fw" aria-hidden="true"></i>
+      
+      <span id="busuanzi_value_page_pv">
+        <i class="fa-solid fa-loader fa-spin fa-fw" aria-hidden="true"></i>
+      </span>
+        
+      <span>次浏览</span>
+    </p>
+  </a>
+</div>
+
+
+          
+        
+          
+            
+  <div class="new-meta-item wordcount">
+    <a class='notlink'>
+      <i class="fa-solid fa-keyboard fa-fw" aria-hidden="true"></i>
+      <p>字数：1.6k 字</p>
+    </a>
+  </div>
+  <div class="new-meta-item readtime">
+    <a class='notlink'>
+      <i class="fa-solid fa-hourglass-half fa-fw" aria-hidden="true"></i>
+      <p>时长：7 分钟</p>
+    </a>
+  </div>
+
 
           
         
@@ -2617,14 +2690,14 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
 <figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">spring:</span></span><br><span class="line">	<span class="attr">application:</span></span><br><span class="line">  		<span class="attr">name:</span> <span class="string">resfood</span>  <span class="comment"># resfood 是此服务注册到host上的服务名</span></span><br><span class="line">	<span class="attr">cloud:</span></span><br><span class="line">  		<span class="attr">nacos:</span></span><br><span class="line">    		<span class="attr">discovery:</span></span><br><span class="line">      		<span class="attr">server-addr:</span> <span class="number">127.0</span><span class="number">.0</span><span class="number">.1</span><span class="string">:8848</span></span><br><span class="line"><span class="attr">server:</span></span><br><span class="line">  	<span class="attr">port:</span> <span class="number">9000</span></span><br></pre></td></tr></table></figure>
 
 <p>使用注解<code>@EnableDiscoveryClient</code>开启服务注册发现功能,如下图所示：</p>
-<p><img src="1542119181336-b6dc0fc1-ed46-43a7-9e5f-68c9ca344d60.png" alt="echo service"></p>
+<p><img decoding="async" loading="eager" src="1542119181336-b6dc0fc1-ed46-43a7-9e5f-68c9ca344d60.png" alt="echo service"></p>
 <p>双击startup.cmd文件或执行以下命令启动nacos server</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">startup.cmd -m standalone # 在单击模式下运行</span><br></pre></td></tr></table></figure>
 
 <p>启动本地服务器,打开浏览器通过localhost:8848&#x2F;nacos访问nacos服务(初始账号密码均为nacos)</p>
 <p><em>（原图已丢失）</em></p>
 <p>登录之后，能够通过服务列表看到信息并且实例个数为自己手动启动的服务个数即为成功！</p>
-<p><img src="image-20231123155352136.png" alt="image-20231123155352136"></p>
+<p><img decoding="async" loading="lazy" src="image-20231123155352136.png" alt="image-20231123155352136"></p>
 <p>可以多起几个服务自行测试！</p>
 <blockquote>
 <p>注意：在一个项目中多开几个服务，但是端口号是相同的。可以在VM options中通过 <strong>-DServer.port&#x3D;xxxx</strong> 命令自定义端口号进行测试！</p>
@@ -2636,7 +2709,7 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
 
 <p>通过注解 <code>@EnableDiscoveryClient</code> 开启服务注册发现功能。</p>
 <p>启动服务，确保服务被注册，如下图即为注册成功！</p>
-<p><img src="image-20231123191607062.png" alt="image-20231213184643103"></p>
+<p><img decoding="async" loading="lazy" src="image-20231123191607062.png" alt="image-20231213184643103"></p>
 <p>创建一个配置类</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Configuration</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">WebConfig</span> &#123;</span><br><span class="line">    <span class="meta">@LoadBalanced</span>   <span class="comment">// 负载均衡</span></span><br><span class="line">    <span class="meta">@Bean</span>   <span class="comment">//  IOC  将 RestTemplate 对象托管到spring</span></span><br><span class="line">    <span class="keyword">public</span> <span class="type">RestTemplate</span> <span class="title function_">restTemplate</span><span class="params">()</span> &#123;</span><br><span class="line">        <span class="keyword">return</span> <span class="keyword">new</span> <span class="title class_">RestTemplate</span>();</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
@@ -2648,13 +2721,13 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Autowired</span>  <span class="comment">// DI</span></span><br><span class="line">    <span class="keyword">private</span> RestTemplate restTemplate;</span><br><span class="line">    <span class="meta">@RequestMapping(value = &quot;addCart&quot;,method = &#123;RequestMethod.GET,RequestMethod.POST&#125;)</span></span><br><span class="line">    <span class="keyword">public</span> <span class="type">Map</span>&lt;String,Object&gt; <span class="title function_">addCart</span><span class="params">(<span class="meta">@RequestParam</span> Integer fid, <span class="meta">@RequestParam</span> Integer num, HttpSession session)</span>&#123;</span><br><span class="line">        <span class="type">Map</span>&lt;String,Object&gt; <span class="variable">result</span> <span class="operator">=</span> <span class="built_in">this</span>.restTemplate.getForObject(<span class="string">&quot;http://localhost:9000/resfood/findById/&quot;</span>+ fid, Map.class);</span><br><span class="line">        log.info(<span class="string">&quot;商品信息：&quot;</span>+ result);</span><br><span class="line">        <span class="keyword">return</span> result;</span><br><span class="line">    &#125;</span><br></pre></td></tr></table></figure>
 
 <p>测试（postman）：</p>
-<p><img src="image-20231123195611773.png" alt="image-20231123195611773"></p>
+<p><img decoding="async" loading="lazy" src="image-20231123195611773.png" alt="image-20231123195611773"></p>
 <p>输入地址和参数发送post请求，得到商品信息，如上图。</p>
 <blockquote>
 <p>这里的resfood服务的端口号为9000，resorder服务的端口为8000</p>
 </blockquote>
 <p>通过下图的日志信息可以发现，resorder服务成功向resfood发送请求拉取到数据。</p>
-<p><img src="image-20231123200359780.png" alt="image-20231123195611773"></p>
+<p><img decoding="async" loading="lazy" src="image-20231123200359780.png" alt="image-20231123195611773"></p>
 <p>总结来说就是，nacos提供一个服务端帮助我们发现、配置和管理微服务（如resfood，resorder），各个服务都需要先注册到nacos中，一个服务就能通过nacos发送请求拉取到另一个服务。就像前面的resorder通过发送请求获取商品信息，而resorder自身的订单信息又有可能是另一个服务所需，即一个服务注册到nacos中，可能是提供者也可能是消费者。</p>
 <ol start="2">
 <li>方式二</li>
@@ -2668,7 +2741,7 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Autowired</span>  <span class="comment">// DI</span></span><br><span class="line"><span class="keyword">private</span> RestTemplate restTemplate;</span><br><span class="line"><span class="meta">@RequestMapping(value = &quot;addCart&quot;,method = &#123;RequestMethod.GET,RequestMethod.POST&#125;)</span></span><br><span class="line"><span class="keyword">public</span> <span class="type">Map</span>&lt;String,Object&gt; <span class="title function_">addCart</span><span class="params">(<span class="meta">@RequestParam</span> Integer fid, <span class="meta">@RequestParam</span> Integer num, HttpSession session)</span>&#123;</span><br><span class="line">    <span class="type">String</span> <span class="variable">url</span> <span class="operator">=</span> <span class="string">&quot;http://resfood/resfood/findById/&quot;</span> + fid;</span><br><span class="line">    <span class="type">Map</span>&lt;String,Object&gt; <span class="variable">result</span> <span class="operator">=</span> <span class="built_in">this</span>.restTemplate.getForObject(url, Map.class);</span><br><span class="line">    log.info(<span class="string">&quot;商品信息：&quot;</span>+ result);</span><br><span class="line">    <span class="keyword">return</span> result;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
 <p>启动服务后发送两次请求，结果如下图：</p>
-<p><img src="image-20231125144753461.png" alt="image-20231125144753461"> <img src="image-20231125144836890.png" alt="image-20231125144836890"></p>
+<p><img decoding="async" loading="lazy" src="image-20231125144753461.png" alt="image-20231125144753461"> <img decoding="async" loading="lazy" src="image-20231125144836890.png" alt="image-20231125144836890"></p>
 <p>可以看出，第一次访问的是9001端口，第二次访问的是9000端口, 这就是轮询！。方式一中虽然加了此注解，由于没有导入上方的依赖，方法中的url地址只能采用固定的自定义9000端口，而不能通过服务名得到相应的端口号，使得轮询的效果没有得以体现。</p>
 <ol start="3">
 <li>方式三</li>
@@ -2683,7 +2756,7 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
 
 <p>测试：</p>
 <p>启动服务器发送两次请求后，结果如下图：</p>
-<p><img src="image-20231125165718025.png" alt="image-20231125165718025"> <img src="image-20231125165450337.png" alt="image-20231125165450337"></p>
+<p><img decoding="async" loading="lazy" src="image-20231125165718025.png" alt="image-20231125165718025"> <img decoding="async" loading="lazy" src="image-20231125165450337.png" alt="image-20231125165450337"></p>
 <p>两次访问的都是服务实力列表中第一个服务 ：9000 端口，至此 ，完成！</p>
 <p>还想自定义其他负载均衡策略，请阅读源码了解负载均衡器实现原理！</p>
 
@@ -2696,7 +2769,32 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
       
        <!-- 相关文章 -->
       
+        
+  <div class="related_posts">
+    <section class='header'>
+      <i class="fa-solid fa-bookmark fa-fw" aria-hidden="true"></i><span>相关文章</span>
+    </section>
+    <section class='body'>
+      <div class="vlts-rps"><a class="item" href="/2023/11/25/Nacos完成服务注册与发现/" title="Nacos完成服务注册与发现" rel="bookmark "><span class="title">Nacos完成服务注册与发现</span></a><a class="item" href="/2026/08/31/Gateway + Nacos 配置中心/" title="Gateway + Nacos 配置中心" rel="bookmark "><span class="title">Gateway + Nacos 配置中心</span></a><a class="item" href="/2026/08/30/SpringCloud服务调用与注册中心：RestTemplate + Nacos + OpenFeign/" title="SpringCloud服务调用与注册中心：RestTemplate + Nacos + OpenFeign" rel="bookmark "><span class="title">SpringCloud服务调用与注册中心：RestTemplate + Nacos + OpenFeign</span></a><a class="item" href="/2026/09/11/Redis分布式缓存/" title="Redis分布式缓存" rel="bookmark "><span class="title">Redis分布式缓存</span></a></div></section></div>
+      
       <!-- 版权声明组件 -->
+      
+        
+          <div class='copyright'>
+            <blockquote>
+              
+                
+                  <p>博客内容遵循 署名-非商业性使用-相同方式共享 4.0 国际 (CC BY-NC-SA 4.0) 协议</p>
+
+                
+              
+                
+                  <p>本文永久链接是：<a href="https://chenrong-hn.github.io/2023/11/25/Nacos基于SpringCloud/">https://chenrong-hn.github.io/2023/11/25/Nacos基于SpringCloud/</a></p>
+                
+              
+            </blockquote>
+          </div>
+        
       
       <!-- 打赏组件 -->
       
@@ -2958,7 +3056,10 @@ CAP理论：一个分布式系统最多只能同时满足一致性（Consistency
       
         本站使用
         <a href="https://github.com/volantis-x/hexo-theme-volantis/#6.0.0-alpha.1" target="_blank" class="codename">Volantis</a>
-        作为主题
+        作为主题，总访问量为
+          <span id="busuanzi_value_site_pv"><i class="fa-solid fa-loader fa-spin fa-fw" aria-hidden="true"></i></span>
+          次
+        
       
     
       
@@ -3173,6 +3274,28 @@ window.matchMedia('(prefers-color-scheme: light)').addListener(darkModelListener
 
 
 
+   <script type="text/javascript">
+  function p_scrollrebeal() {
+    ScrollReveal().reveal("#l_main .reveal", {
+      distance: "24px",
+      duration: "700",
+      interval: "16",
+      scale: "1",
+      easing: "ease-out",
+    });
+  }
+  function init_scrollrebeal() {
+    if (typeof ScrollReveal == "undefined") {
+      volantis.requestAnimationFrame(init_scrollrebeal);
+    } else {
+      p_scrollrebeal();
+    }
+  }
+  volantis.js("/assets/cdnjs/scrollReveal.js/4.0.9/scrollreveal.min.js");
+  document.addEventListener("DOMContentLoaded", init_scrollrebeal)
+</script>
+
+
 
 
   <script>
@@ -3304,6 +3427,8 @@ window.matchMedia('(prefers-color-scheme: light)').addListener(darkModelListener
 
 
 
+  <script defer src="/assets/busuanzi/bsz.js"></script>
+
 
 <!-- optional -->
 
@@ -3385,52 +3510,7 @@ window.matchMedia('(prefers-color-scheme: light)').addListener(darkModelListener
 
 
 
-  <script>
-  function load_swiper() {
-    if (!document.querySelectorAll(".swiper-container")[0]) return;
-    volantis.css("/assets/cdnjs/Swiper/11.0.3/swiper-bundle.min.css");
-    volantis.js("/assets/cdnjs/Swiper/11.0.3/swiper-bundle.min.js").then(() => {
-      p_swiper();
-    });
-  }
 
-  load_swiper();
-
-  function p_swiper() {
-    volantis.swiper = new Swiper('.swiper-container', {
-      slidesPerView: 'auto',
-      spaceBetween: 8,
-      centeredSlides: true,
-      loop: true,
-      pagination: {
-        el: '.swiper-pagination',
-        clickable: true,
-      },
-      navigation: {
-        nextEl: '.swiper-button-next',
-        prevEl: '.swiper-button-prev',
-      },
-    });
-  }
-
-</script>
-
-
-
-  <script>
-  volantis.css("/assets/cdnjs/pace/1.2.4/themes/blue/pace-theme-minimal.min.css");
-  volantis.js("/assets/cdnjs/pace/1.2.4/pace.min.js").then(() => {
-    Pace.options.restartOnPushState = false;
-    // 阅读进度
-    volantis.scroll.push(() => {
-      Pace.stop();
-      Pace.trigger('start');
-      Pace.bar.update(volantis.scroll.progress() * 100);
-      document.body.className = document.body.className.replaceAll("pace-running ","");
-    },"阅读进度")
-    // todo：配置项开关, 哪些页面添加阅读进度
-  })
-</script>
 
 
 
@@ -3575,6 +3655,7 @@ window.matchMedia('(prefers-color-scheme: light)').addListener(darkModelListener
 
     </div>
     <!-- import body_end begin-->
+        <script src="/js/custom.js"></script>
     <!-- import body_end end-->
     <!-- Custom Files bodyEnd begin-->
     

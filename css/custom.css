@@ -79,3 +79,199 @@ footer.footer .social-wrapper a.social:hover {
 [color-scheme='dark'] footer.footer .social-wrapper a.social {
   background: rgba(255, 255, 255, 0.08);
 }
+
+/* --------------------------------------------------------------------------
+   3. 代码块工具栏（语言角标 + 复制按钮）
+   结构：<figure class="highlight lang"><div class="code-toolbar">…</div>…</figure>
+   -------------------------------------------------------------------------- */
+figure.highlight {
+  position: relative;
+}
+
+figure.highlight .code-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-bottom: 1px solid rgba(127, 127, 127, 0.18);
+  font-size: 12px;
+  line-height: 1.4;
+  user-select: none;
+}
+
+figure.highlight .code-lang {
+  font-family: Consolas, Menlo, Monaco, monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8a949c;
+}
+
+figure.highlight .code-copy-btn {
+  appearance: none;
+  border: 1px solid rgba(127, 127, 127, 0.3);
+  background: transparent;
+  color: #6b7680;
+  font-size: 12px;
+  line-height: 1;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+figure.highlight .code-copy-btn:hover {
+  color: #17a07e;
+  border-color: #3dd9b6;
+  background: rgba(61, 217, 182, 0.1);
+}
+
+figure.highlight .code-copy-btn.is-done {
+  color: #ffffff;
+  border-color: #3dd9b6;
+  background: #3dd9b6;
+}
+
+/* 代码块内的表格顶到边缘，避免工具栏与代码之间出现多余留白 */
+figure.highlight > table {
+  margin: 0;
+}
+
+[color-scheme='dark'] figure.highlight .code-lang {
+  color: #8c98a4;
+}
+
+[color-scheme='dark'] figure.highlight .code-copy-btn {
+  color: #b9c4cc;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+[color-scheme='dark'] figure.highlight .code-copy-btn:hover {
+  color: #3dd9b6;
+  border-color: #3dd9b6;
+  background: rgba(61, 217, 182, 0.12);
+}
+
+[color-scheme='dark'] figure.highlight .code-copy-btn.is-done {
+  color: #12211d;
+  background: #3dd9b6;
+  border-color: #3dd9b6;
+}
+
+/* --------------------------------------------------------------------------
+   4. 阅读进度条
+   -------------------------------------------------------------------------- */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 999;
+  pointer-events: none;
+  background: transparent;
+}
+
+.reading-progress > span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, #3dd9b6, #4fc3f7);
+  box-shadow: 0 0 6px rgba(61, 217, 182, 0.5);
+  transition: transform 0.1s linear;
+}
+
+.reading-progress.is-complete > span {
+  opacity: 0.4;
+}
+
+/* --------------------------------------------------------------------------
+   5. 项目页卡片（配合 {% sites %} 标签）
+   主题把卡片截图裁成固定高度，object-fit: cover 会默认居中裁切，
+   把 GitHub 仓库预览图里的仓库名切掉一半，这里改为左对齐裁切。
+   -------------------------------------------------------------------------- */
+.sites-wrap .group-body .site-card .card-link > img {
+  object-position: left center;
+}
+
+.sites-wrap .group-body .site-card .card-link:hover .info .title {
+  color: #17a07e;
+}
+
+/* --------------------------------------------------------------------------
+   6. 正文图片：圆角 + 点击提示
+   -------------------------------------------------------------------------- */
+#post-body .fancybox {
+  cursor: zoom-in;
+  display: inline-block;
+}
+
+#post-body a.fancybox img {
+  transition: box-shadow 0.25s ease;
+}
+
+#post-body a.fancybox:hover img {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+}
+
+/* 主题的图片说明文字（alt 生成的 figcaption）居中显示 */
+#post-body .image-caption,
+#post-body figcaption {
+  text-align: center;
+  font-size: 0.9em;
+  color: #8a949c;
+}
+
+/* --------------------------------------------------------------------------
+   7. 相关文章：去掉缩略图后补一层卡片样式，避免只剩一行行文字
+   -------------------------------------------------------------------------- */
+.related_posts .body .vlts-rps {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.related_posts .body .vlts-rps .item {
+  width: 240px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(127, 127, 127, 0.07);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.related_posts .body .vlts-rps .item:hover {
+  background: rgba(61, 217, 182, 0.12);
+  transform: translateY(-2px);
+}
+
+.related_posts .body .vlts-rps .item + .item {
+  margin-left: 0;
+}
+
+.related_posts .body .vlts-rps .item .title {
+  font-weight: 600;
+  -webkit-line-clamp: 2;
+}
+
+@media (max-width: 768px) {
+  .related_posts .body .vlts-rps .item {
+    width: 100%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. 手机端：侧栏部件在窄屏下补齐可读性
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .l_side .widget.text .content,
+  .l_side .widget.category .content {
+    font-size: 14px;
+  }
+
+  .reading-progress {
+    height: 2px;
+  }
+}
+

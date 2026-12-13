@@ -15,6 +15,8 @@
       <link rel="preconnect" href="https://gcore.jsdelivr.net" crossorigin>
       <link rel='dns-prefetch' href='https://sdk.jinrishici.com'>
       <link rel="preconnect" href="https://sdk.jinrishici.com" crossorigin>
+      <link rel='dns-prefetch' href='https://abacus.jasoncameron.dev'>
+      <link rel="preconnect" href="https://abacus.jasoncameron.dev" crossorigin>
   <meta name="renderer" content="webkit">
   <meta name="force-rendering" content="webkit">
   <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
@@ -2162,7 +2164,7 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
     root: '/',
     debug: "env",
     default: {"avatar":"/assets/volantis-static/media/placeholder/avatar/round/3442075.svg","link":"/assets/volantis-static/media/placeholder/link/8f277b4ee0ecd.svg","cover":"/assets/volantis-static/media/placeholder/cover/76b86c0226ffd.svg","image":"/assets/volantis-static/media/placeholder/image/2659360.svg"},
-    lastupdate: new Date(1797146478114),
+    lastupdate: new Date(1797161913686),
     cdn: {
       izitoast_css: '/assets/cdnjs/izitoast/1.4.0/css/iziToast.min.css',
       izitoast_js: '/assets/cdnjs/izitoast/1.4.0/js/iziToast.min.js',
@@ -2214,6 +2216,11 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
 </script>
   <!-- import head_end begin -->
       <link rel="stylesheet" href="/css/custom.css">
+      <link rel="icon" type="image/svg+xml" href="/images/icon.svg">
+      <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+      <link rel="apple-touch-icon" href="/assets/volantis-static/media/org.volantis/blog/favicon/apple-touch-icon.png">
+      <link rel="manifest" href="/manifest.json">
+      <meta name="theme-color" content="#3dd9b6">
   <!-- import head_end end -->
   <!-- Custom Files headEnd begin-->
   
@@ -2316,6 +2323,23 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
                     active-action="action-archives"
                   >
                   <i class='fa-solid fa-archive fa-fw'></i>归档
+                </a>
+                
+              </li>
+            
+          
+          
+            
+            
+              <li>
+                <a class="menuitem flat-box faa-parent animated-hover"
+                href="/projects/" title="项目"
+                  
+                  
+                  
+                    active-action="action-projects"
+                  >
+                  <i class='fa-solid fa-code fa-fw'></i>项目
                 </a>
                 
               </li>
@@ -2447,6 +2471,23 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
                     active-action="action-archives"
                   >
                   <i class='fa-solid fa-archive fa-fw'></i>归档
+                </a>
+                
+              </li>
+            
+          
+            
+              
+            
+              <li>
+                <a class="menuitem flat-box faa-parent animated-hover"
+                href="/projects/" title="项目"
+                  
+                  
+                  
+                    active-action="action-projects"
+                  >
+                  <i class='fa-solid fa-code fa-fw'></i>项目
                 </a>
                 
               </li>
@@ -2589,6 +2630,38 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
             
 
 
+<div class="new-meta-item browse">
+  <a class='notlink'>
+    <p>
+      <i class="fa-solid fa-eye fa-fw" aria-hidden="true"></i>
+      
+      <span id="busuanzi_value_page_pv">
+        <i class="fa-solid fa-loader fa-spin fa-fw" aria-hidden="true"></i>
+      </span>
+        
+      <span>次浏览</span>
+    </p>
+  </a>
+</div>
+
+
+          
+        
+          
+            
+  <div class="new-meta-item wordcount">
+    <a class='notlink'>
+      <i class="fa-solid fa-keyboard fa-fw" aria-hidden="true"></i>
+      <p>字数：2k 字</p>
+    </a>
+  </div>
+  <div class="new-meta-item readtime">
+    <a class='notlink'>
+      <i class="fa-solid fa-hourglass-half fa-fw" aria-hidden="true"></i>
+      <p>时长：6 分钟</p>
+    </a>
+  </div>
+
 
           
         
@@ -2605,13 +2678,13 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
     <h3 id="RBAC权限管理"><a href="#RBAC权限管理" class="headerlink" title="RBAC权限管理"></a>RBAC权限管理</h3><hr>
 <p>RBAC应用最为广泛的权限管理模型，核心的三要素：用户、角色、权限，但并不仅仅局限于这三个核心要素，基于企业规模、用户规模、运维复杂度。RBAC从理论角度有三个变种：RBAC0、RBAC1、RBAC2、RBAC3等。</p>
 <h4 id="1-RBAC模型"><a href="#1-RBAC模型" class="headerlink" title="1.RBAC模型"></a>1.RBAC模型</h4><p>1.1 传统权限模型、</p>
-<p><img src="https://img-blog.csdnimg.cn/e39563794d6043f387040b5e5aede34d.png" alt="img"></p>
+<p><img decoding="async" loading="eager" src="https://img-blog.csdnimg.cn/e39563794d6043f387040b5e5aede34d.png" alt="RBAC权限管理"></p>
 <p>用户直接分配权限，每一个用户都需要勾选账号对应的每一个权限，当用户的权限都相同时都需要做重复的工作，也做不到批量修改用户权限，可见非常繁琐，维护起来也非常麻烦。</p>
 <p>1.2 什么是RBAC模型</p>
 <p>RBAC增加了“角色”的概念，我们首先把权限赋予角色，再把角色赋予用户。这样，由于增加了角色，授权会更加灵活方便。RBAC把权限体系抽象成三个实体：用户、角色、资源（权限的抽象）。三个实体之间的关系如下：</p>
-<p><img src="https://img-blog.csdnimg.cn/3de37c8cd270464db591abb03a56230a.png" alt="img"></p>
+<p><img decoding="async" loading="lazy" src="https://img-blog.csdnimg.cn/3de37c8cd270464db591abb03a56230a.png" alt="RBAC权限管理"></p>
 <p>也就是说，角色实际上时人与资源之间的中间桥梁，人可以通过拥有某个角色来获得该角色的所有权限。如下图所示：</p>
-<p><img src="https://img-blog.csdnimg.cn/12ca4c8c96814142989a51ae7d7b4851.png" alt="img"></p>
+<p><img decoding="async" loading="lazy" src="https://img-blog.csdnimg.cn/12ca4c8c96814142989a51ae7d7b4851.png" alt="RBAC权限管理"></p>
 <p>举例：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">如上图，如果按传统权限模型，给每一个用户赋予权限则会非常麻烦，并且做不到批量修改用户权限。这时候，可以抽象出几个角色，譬如普通员工、财务、采购等，然后把权限分配给这些角色，再把角色赋予用户。这样无论是分配权限还是以后的修改权限，只需要修改用户和角色的关系，或角色和权限的关系即可，更加灵活方便。此外，如果一个用户有多个角色，譬如王先生既负责财务和采购，那么可以给王先生赋予两个角色，即财务角色+采购角色，这样他就拥有这两个角色的所有权限。</span><br></pre></td></tr></table></figure>
 
@@ -2660,7 +2733,32 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
       
        <!-- 相关文章 -->
       
+        
+  <div class="related_posts">
+    <section class='header'>
+      <i class="fa-solid fa-bookmark fa-fw" aria-hidden="true"></i><span>相关文章</span>
+    </section>
+    <section class='body'>
+      <div class="vlts-rps"><a class="item" href="/2026/09/02/MyBatis-Plus进阶：核心查询 + 映射冲突 + 层间注意事项/" title="MyBatis-Plus进阶：核心查询 + 映射冲突 + 层间注意事项" rel="bookmark "><span class="title">MyBatis-Plus进阶：核心查询 + 映射冲突 + 层间注意事项</span></a></div></section></div>
+      
       <!-- 版权声明组件 -->
+      
+        
+          <div class='copyright'>
+            <blockquote>
+              
+                
+                  <p>博客内容遵循 署名-非商业性使用-相同方式共享 4.0 国际 (CC BY-NC-SA 4.0) 协议</p>
+
+                
+              
+                
+                  <p>本文永久链接是：<a href="https://chenrong-hn.github.io/2024/11/18/RBAC权限管理/">https://chenrong-hn.github.io/2024/11/18/RBAC权限管理/</a></p>
+                
+              
+            </blockquote>
+          </div>
+        
       
       <!-- 打赏组件 -->
       
@@ -2922,7 +3020,10 @@ SETNX是SET IF NOT EXISTS的简...</p>
       
         本站使用
         <a href="https://github.com/volantis-x/hexo-theme-volantis/#6.0.0-alpha.1" target="_blank" class="codename">Volantis</a>
-        作为主题
+        作为主题，总访问量为
+          <span id="busuanzi_value_site_pv"><i class="fa-solid fa-loader fa-spin fa-fw" aria-hidden="true"></i></span>
+          次
+        
       
     
       
@@ -3137,6 +3238,28 @@ window.matchMedia('(prefers-color-scheme: light)').addListener(darkModelListener
 
 
 
+   <script type="text/javascript">
+  function p_scrollrebeal() {
+    ScrollReveal().reveal("#l_main .reveal", {
+      distance: "24px",
+      duration: "700",
+      interval: "16",
+      scale: "1",
+      easing: "ease-out",
+    });
+  }
+  function init_scrollrebeal() {
+    if (typeof ScrollReveal == "undefined") {
+      volantis.requestAnimationFrame(init_scrollrebeal);
+    } else {
+      p_scrollrebeal();
+    }
+  }
+  volantis.js("/assets/cdnjs/scrollReveal.js/4.0.9/scrollreveal.min.js");
+  document.addEventListener("DOMContentLoaded", init_scrollrebeal)
+</script>
+
+
 
 
   <script>
@@ -3268,6 +3391,8 @@ window.matchMedia('(prefers-color-scheme: light)').addListener(darkModelListener
 
 
 
+  <script defer src="/assets/busuanzi/bsz.js"></script>
+
 
 <!-- optional -->
 
@@ -3349,52 +3474,7 @@ window.matchMedia('(prefers-color-scheme: light)').addListener(darkModelListener
 
 
 
-  <script>
-  function load_swiper() {
-    if (!document.querySelectorAll(".swiper-container")[0]) return;
-    volantis.css("/assets/cdnjs/Swiper/11.0.3/swiper-bundle.min.css");
-    volantis.js("/assets/cdnjs/Swiper/11.0.3/swiper-bundle.min.js").then(() => {
-      p_swiper();
-    });
-  }
 
-  load_swiper();
-
-  function p_swiper() {
-    volantis.swiper = new Swiper('.swiper-container', {
-      slidesPerView: 'auto',
-      spaceBetween: 8,
-      centeredSlides: true,
-      loop: true,
-      pagination: {
-        el: '.swiper-pagination',
-        clickable: true,
-      },
-      navigation: {
-        nextEl: '.swiper-button-next',
-        prevEl: '.swiper-button-prev',
-      },
-    });
-  }
-
-</script>
-
-
-
-  <script>
-  volantis.css("/assets/cdnjs/pace/1.2.4/themes/blue/pace-theme-minimal.min.css");
-  volantis.js("/assets/cdnjs/pace/1.2.4/pace.min.js").then(() => {
-    Pace.options.restartOnPushState = false;
-    // 阅读进度
-    volantis.scroll.push(() => {
-      Pace.stop();
-      Pace.trigger('start');
-      Pace.bar.update(volantis.scroll.progress() * 100);
-      document.body.className = document.body.className.replaceAll("pace-running ","");
-    },"阅读进度")
-    // todo：配置项开关, 哪些页面添加阅读进度
-  })
-</script>
 
 
 
@@ -3539,6 +3619,7 @@ window.matchMedia('(prefers-color-scheme: light)').addListener(darkModelListener
 
     </div>
     <!-- import body_end begin-->
+        <script src="/js/custom.js"></script>
     <!-- import body_end end-->
     <!-- Custom Files bodyEnd begin-->
     
